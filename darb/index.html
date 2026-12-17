@@ -357,6 +357,7 @@ $('#live').classList.toggle('off',!open);$('#ltxt').textContent=open?`مفتوح
 if(anim){G.set('#cbar',{yPercent:160});G.set('#toast',{xPercent:-50,yPercent:-150,transform:''})}
 update();
 if(anim){G.from('.h-in',{y:30,opacity:0,stagger:.08,duration:.8,ease:'power3.out'});G.from('.feat',{x:-60,opacity:0,stagger:.08,duration:.8,delay:.2,ease:'power3.out'});G.from('.top',{y:-20,opacity:0,duration:.6})}
+setTimeout(()=>{if(anim)G.set('.h-in,.feat,.top',{clearProps:'opacity,transform'})},1800);
 }
 </script>
 </body>
