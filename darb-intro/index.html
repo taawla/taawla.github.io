@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قهوة الدرب · طبقة طبقة</title>
+<meta name="description" content="قهوة الدرب في مكة: آيس سبانش لاتيه ومشروباتنا، مرّر وشوفها طبقة طبقة.">
+<meta name="theme-color" content="#050807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/isl.webp">
+<style>
+:root{--bg:#0f2a22;--bg2:#0a1f19;--gold:#d9b46a;--gold2:#f0d595;--cream:#f3ead7;--mute:rgba(243,234,215,.68)}
+*{box-sizing:border-box}
+html{background:#050807;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--cream);font:400 16px/1.7 Tajawal,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+h1,h2,.word,.num{font-family:"El Messiri",serif}
+
+/* ---------- opening ---------- */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 62%,#123a2d 0%,#081511 48%,#030605 100%)}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(42% 34% at 50% 52%,rgba(217,180,106,.20),transparent 70%);pointer-events:none}
+.bar{position:absolute;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) 22px 0}
+.brand{font:700 19px/1 "El Messiri",serif;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.bar .to-menu{font:500 14px Tajawal;color:var(--gold);text-decoration:none;border:1px solid rgba(217,180,106,.45);border-radius:99px;padding:7px 15px}
+.word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:700;font-size:min(36vw,330px);line-height:1;letter-spacing:0;
+  background:linear-gradient(180deg,#f6dfa6 0%,#d9b46a 45%,#8f6c2f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.16;padding-bottom:6vh}
+.stage{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:9vh}
+.rise{width:min(92vw,540px,calc(64svh * .79));aspect-ratio:600/760}
+.cup{position:relative;width:100%;height:100%}
+.cup svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lbl text{font-family:"El Messiri",serif}
+.copy{position:absolute;inset-inline:0;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;text-align:center;padding:0 22px}
+.copy .k{font:500 13px Tajawal;color:var(--gold);letter-spacing:.02em}
+.copy h1{margin:4px 0 0;font-size:clamp(28px,7.4vw,52px);line-height:1.15;font-weight:700}
+.copy h1 span{color:var(--gold)}
+.cue{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
+.cue b{width:18px;height:28px;border:1.5px solid rgba(243,234,215,.5);border-radius:10px;position:relative}
+.cue b::after{content:"";position:absolute;top:6px;left:50%;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;top:5px}40%{opacity:1}100%{opacity:0;top:15px}}
+.veil{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:6}
+
+/* ---------- drinks ---------- */
+.menu{position:relative;background:radial-gradient(90% 60% at 50% 40%,#16392e 0%,var(--bg) 55%,var(--bg2) 100%)}
+.scene{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:70px 24px max(34px,env(safe-area-inset-bottom));overflow:hidden}
+.numw{position:absolute;inset:0;display:grid;place-items:start center;padding-top:9svh;pointer-events:none}
+.num{font-weight:700;font-size:min(64vw,560px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(217,180,106,.32)}
+.shot{position:relative;display:grid;place-items:center;min-height:0}
+.shot::before{content:"";position:absolute;width:min(80vw,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(217,180,106,.22),transparent 66%)}
+.float{position:relative;display:grid;place-items:center}
+.shot img{display:block;width:auto;height:auto;max-width:min(76vw,440px);max-height:44svh;filter:drop-shadow(0 30px 28px rgba(0,0,0,.5))}
+.txt{position:relative;order:2;text-align:center;max-width:520px;margin:0 auto}
+.meta{font:500 14px Tajawal;color:var(--gold)}
+.meta s{text-decoration:none;opacity:.55;margin:0 6px}
+.txt h2{margin:2px 0 6px;font-size:clamp(40px,11.5vw,92px);line-height:1.12;font-weight:700}
+.w{display:inline-block;overflow:hidden;padding:0 .04em .14em;margin-bottom:-.14em;vertical-align:bottom}
+.w>span{display:inline-block}
+.txt p{margin:0 auto;color:var(--mute);font-size:16px;max-width:32ch}
+.count{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));inset-inline-start:22px;z-index:3;font:500 13px Tajawal;color:var(--mute);display:none;direction:ltr}
+.count b{color:var(--gold);font-weight:700}
+
+@media (min-width:900px){
+  .scene{grid-template-rows:none;grid-template-columns:1fr 1fr;align-items:center;padding:80px 6vw}
+  .txt{order:0;text-align:start;margin:0;max-width:none}
+  .txt p{margin:0}
+  .numw{place-items:center start;padding:0 4vw 0 0}
+  .shot img{max-width:min(40vw,520px);max-height:64vh}
+}
+
+/* ---------- motion layout (only when GSAP is running) ---------- */
+.motion .menu{height:100vh;height:100svh;overflow:hidden}
+.motion .scene{position:absolute;inset:0}
+.motion .count{display:block}
+
+/* ---------- ending ---------- */
+.end{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:60px 24px;background:radial-gradient(70% 50% at 50% 55%,rgba(217,180,106,.16),transparent 70%),var(--bg2)}
+.end h2{margin:0;font-size:clamp(46px,13vw,120px);line-height:1.1;font-weight:700}
+.end h2 span{color:var(--gold)}
+.end p{color:var(--mute);margin:14px auto 30px;max-width:30ch}
+.cta{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;text-decoration:none;font:700 19px Tajawal;padding:16px 34px;border-radius:99px;box-shadow:0 14px 40px rgba(217,180,106,.28),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(217,180,106,.38)}
+.cta svg{width:20px;height:20px}
+footer{background:var(--bg2);color:rgba(243,234,215,.45);font-size:11.5px;line-height:1.7;text-align:center;padding:0 22px 26px}
+footer p{max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.cue b::after{animation:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".14" stop-color="#000" stop-opacity=".12"/>
+    <stop offset=".27" stop-color="#fff" stop-opacity=".26"/><stop offset=".34" stop-color="#fff" stop-opacity=".04"/>
+    <stop offset=".7" stop-color="#000" stop-opacity=".1"/><stop offset=".9" stop-color="#000" stop-opacity=".38"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  <linearGradient id="espB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3119"/><stop offset=".6" stop-color="#3a1d0e"/><stop offset="1" stop-color="#6f4527"/></linearGradient>
+  <radialGradient id="espT" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#d9a36a"/><stop offset=".45" stop-color="#a86d3c"/><stop offset="1" stop-color="#5e3218"/></radialGradient>
+  <linearGradient id="milkB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a7656"/><stop offset=".1" stop-color="#cdb393"/><stop offset=".28" stop-color="#efe4d1"/><stop offset=".85" stop-color="#f4ecdf"/><stop offset="1" stop-color="#e0cba7"/></linearGradient>
+  <radialGradient id="milkT" cx=".42" cy=".4" r=".75"><stop offset="0" stop-color="#fffaf1"/><stop offset=".7" stop-color="#eee2cd"/><stop offset="1" stop-color="#cdb798"/></radialGradient>
+  <linearGradient id="condB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efd39c"/><stop offset=".5" stop-color="#dcb06a"/><stop offset="1" stop-color="#b98a43"/></linearGradient>
+  <radialGradient id="condT" cx=".42" cy=".4" r=".75"><stop offset="0" stop-color="#fbe8c0"/><stop offset=".7" stop-color="#e6c283"/><stop offset="1" stop-color="#c79c55"/></radialGradient>
+  <linearGradient id="iceG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".45" stop-color="#e8f4f2" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".36"/></linearGradient>
+  <linearGradient id="hiG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sideG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+  <radialGradient id="floorG"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<section class="hero" id="hero" aria-label="آيس سبانش لاتيه">
+  <div class="glow"></div>
+  <div class="word" aria-hidden="true">طبقات</div>
+  <header class="bar">
+    <a class="brand" href="../darb/"><i></i>قهوة الدرب</a>
+    <a class="to-menu" href="../darb/">المنيو</a>
+  </header>
+  <div class="stage"><div class="rise"><div class="cup" id="cup" role="img" aria-label="كوب آيس سبانش لاتيه بطبقاته: إسبريسو وحليب وحليب مكثّف وثلج"></div></div></div>
+  <div class="copy">
+    <div class="k">قهوة الدرب · مكة المكرمة</div>
+    <h1>آيس سبانش لاتيه، <span>طبقة طبقة.</span></h1>
+    <div class="cue"><b></b>مرّر لتحت</div>
+  </div>
+  <div class="veil"></div>
+</section>
+
+<section class="menu" id="menu" aria-label="مشروباتنا">
+  <div id="scenes"></div>
+  <div class="count" aria-hidden="true"><b id="ci">01</b> / <span id="ct">06</span></div>
+</section>
+
+<section class="end" id="end">
+  <div class="endin">
+    <h2>الكوب جاهز.<br><span>باقي طلبك.</span></h2>
+    <p>اختر مشروبك من المنيو، وطلبك يوصلنا على الواتساب.</p>
+    <a class="cta" href="../darb/">اطلب الحين
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+  </div>
+</section>
+<footer>
+  <p>هذي صفحة تجريبية لمقهى افتراضي، من تصميم طاولة. الكوب في البداية مرسوم بالكود.</p>
+  <p>الصور من Wikimedia Commons: Abdulrohmatt (CC BY-SA 4.0)، Jubair1985 (CC0)، Ivan Radic (CC BY 2.0)، Klientos (CC BY-SA 4.0)، Tajeshwarr Singh (CC BY-SA 4.0)، Neha Deshmukh (CC0)، أدوّن وأوثق أيامي بالصور (CC BY 2.0)، Pixabay (CC0)، Ilikefood (PD)، Bryan Ochalla (CC BY-SA 2.0)، TricksterWildcat (CC BY-SA 4.0)، Peachyeung316 (CC BY-SA 4.0)، Shixart1985 (CC BY 2.0)</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+/* ===== drinks ===== */
+const D=[
+ {k:'isl',n:'آيس سبانش لاتيه',c:'باردة',p:20,d:'إسبريسو مزدوج فوق حليب بارد وحليب مكثّف، على ثلج.'},
+ {k:'lat',n:'لاتيه',c:'حارة',p:16,d:'إسبريسو مع حليب مبخّر ورسمة على الوجه.'},
+ {k:'cap',n:'كابتشينو',c:'حارة',p:16,d:'رغوة كثيفة ورشّة كاكاو.'},
+ {k:'cor',n:'كورتادو',c:'حارة',p:14,d:'إسبريسو مع قليل حليب، متوازن.'},
+ {k:'ame',n:'أمريكانو',c:'حارة',p:12,d:'إسبريسو مع ماء حار، صافي وخفيف.'},
+ {k:'moj',n:'موهيتو فراولة',c:'باردة',p:17,d:'نعناع وليمون وفراولة، بدون كافيين.'}
+];
+const pad=i=>String(i+1).padStart(2,'0');
+document.getElementById('scenes').innerHTML=D.map((x,i)=>`
+ <article class="scene" aria-label="${x.n}">
+  <div class="numw" aria-hidden="true"><div class="num">${pad(i)}</div></div>
+  <div class="txt">
+   <div class="meta">${x.c}<s>·</s>${x.p} ر.س</div>
+   <h2>${x.n.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ')}</h2>
+   <p>${x.d}</p>
+  </div>
+  <div class="shot"><div class="float"><img src="img/${x.k}.webp" alt="${x.n}" ${i?'loading="lazy"':''} decoding="async"></div></div>
+ </article>`).join('');
+document.getElementById('ct').textContent=pad(D.length-1);
+
+/* ===== the glass, drawn in code ===== */
+const cx=300,TOP=110,BOT=640,R=y=>118-(y-TOP)/(BOT-TOP)*26,E=r=>r*.19;
+const svg=(cls,inner)=>`<svg class="${cls}" viewBox="0 0 600 760" aria-hidden="true">${inner}</svg>`;
+const body=(y1,y2)=>{const a=R(y1),b=R(y2);return `M${cx-a},${y1}L${cx-b},${y2}A${b},${E(b)} 0 0 0 ${cx+b},${y2}L${cx+a},${y1}A${a},${E(a)} 0 0 1 ${cx-a},${y1}Z`};
+const slice=(y1,y2,B,T)=>{const d=body(y1,y2),a=R(y1);return `<path d="${d}" fill="url(#${B})"/><path d="${d}" fill="url(#shade)"/>
+ <ellipse cx="${cx}" cy="${y1}" rx="${a}" ry="${E(a)}" fill="url(#${T})"/><ellipse cx="${cx}" cy="${y1}" rx="${a-1}" ry="${E(a)-1}" fill="none" stroke="#fff" stroke-opacity=".28"/>`};
+const label=(x,y,t,s,side)=>{const lx=side>0?[x-118,x-62]:[x+62,x+118];return `<g class="lbl" opacity="1">
+ <line x1="${lx[0]}" x2="${lx[1]}" y1="${y+12}" y2="${y+12}" stroke="#d9b46a" stroke-width="1.5"/><circle cx="${side>0?lx[0]:lx[1]}" cy="${y+12}" r="3.5" fill="#d9b46a"/>
+ <text x="${x}" y="${y}" text-anchor="middle" font-size="27" font-weight="700" fill="#d9b46a">${t}</text>
+ <text x="${x}" y="${y+40}" text-anchor="middle" font-size="16" fill="#f3ead7" fill-opacity=".75" font-family="Tajawal">${s}</text></g>`};
+// seeded droplets
+let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+let drops='';for(let i=0;i<46;i++){const y=150+rnd()*470,r=R(y),x=cx-r+10+rnd()*(r*2-20),s=1.4+rnd()*3.4;
+ drops+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="#fff" fill-opacity=".16"/><circle cx="${(x-s*.35).toFixed(1)}" cy="${(y-s*.35).toFixed(1)}" r="${(s*.35).toFixed(1)}" fill="#fff" fill-opacity=".7"/>`}
+const gT=R(TOP),gB=R(BOT+34);
+const back=svg('gback',`<path d="M${cx-gT},${TOP}L${cx-gB},${BOT+34}A${gB},${E(gB)} 0 0 0 ${cx+gB},${BOT+34}L${cx+gT},${TOP}Z" fill="#fff" fill-opacity=".045"/>
+ <path d="M${cx-gT},${TOP}A${gT},${E(gT)} 0 0 1 ${cx+gT},${TOP}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`);
+const base=R(BOT),b2=R(BOT+34);
+const front=svg('gfront',`<path d="${body(BOT,BOT+34)}" fill="#dfeee8" fill-opacity=".16"/>
+ <ellipse cx="${cx}" cy="${BOT}" rx="${base}" ry="${E(base)}" fill="none" stroke="#fff" stroke-opacity=".22"/>
+ <path d="M${cx-b2},${BOT+34}A${b2},${E(b2)} 0 0 0 ${cx+b2},${BOT+34}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+ <path d="M${cx-gT},${TOP}L${cx-gB},${BOT+34}" stroke="url(#sideG)" stroke-width="3"/><path d="M${cx+gT},${TOP}L${cx+gB},${BOT+34}" stroke="url(#sideG)" stroke-width="3"/>
+ <path d="M${cx-gT+16},${TOP+26}L${cx-gT+32},${TOP+26}L${cx-gB+26},${BOT}L${cx-gB+12},${BOT}Z" fill="url(#hiG)" opacity=".85"/>
+ <path d="M${cx+gT-30},${TOP+40}L${cx+gT-24},${TOP+40}L${cx+gB-20},${BOT-20}L${cx+gB-26},${BOT-20}Z" fill="url(#hiG)" opacity=".45"/>
+ <path d="M${cx-gT},${TOP}A${gT},${E(gT)} 0 0 0 ${cx+gT},${TOP}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.4"/>${drops}`);
+const esp=svg('esp',slice(268,360,'espB','espT')+label(528,300,'إسبريسو','شوت مزدوج',1));
+const milk=svg('milk',slice(360,560,'milkB','milkT')+label(70,440,'حليب بارد','طازج كامل الدسم',-1));
+const cond=svg('cond',slice(560,BOT,'condB','condT')+label(530,590,'حليب مكثّف','حلاوة السبانش',1));
+let st='';[[238,5],[262,3.5],[291,6.5],[318,4],[344,5.5],[365,3]].forEach(([x,w],i)=>{const l=150-i%3*22;
+ st+=`<path d="M${x},560C${x-4},${560+l*.4} ${x+5},${560+l*.7} ${x+1},${560+l}" stroke="#e2bb78" stroke-width="${w}" stroke-linecap="round" fill="none"/><circle cx="${x+1}" cy="${560+l}" r="${w*.8}" fill="#e2bb78"/>`});
+const strands=svg('strands',st);
+const ICE=[[248,262,14,-110,-200,-70],[352,282,-20,105,40,80],[300,236,32,-10,-300,120],[236,330,-9,-115,130,-50],[364,350,18,110,200,60]];
+const ice=ICE.map(([x,y,a])=>svg('ice',`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-36" y="-36" width="72" height="72" rx="13" fill="url(#iceG)" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>
+ <rect x="-22" y="-22" width="44" height="44" rx="9" fill="none" stroke="#fff" stroke-opacity=".2"/><path d="M-27,-24L16,-29" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/></g>`)).join('');
+const floor=svg('floor',`<ellipse cx="${cx}" cy="${BOT+44}" rx="150" ry="22" fill="url(#floorG)"/>`);
+const cupEl=document.getElementById('cup');
+cupEl.innerHTML=floor+back+cond+strands+milk+esp+ice+front;
+
+/* ===== motion ===== */
+const G=window.gsap,ST=window.ScrollTrigger,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q=s=>cupEl.querySelectorAll(s);
+if(!G||!ST||RM){ // static: glass assembled, labels off, all drinks in normal flow
+  q('.lbl').forEach(e=>e.setAttribute('opacity','0'));q('.strands').forEach(e=>e.style.display='none');return;
+}
+G.registerPlugin(ST);ST.config({ignoreMobileResize:true});
+document.documentElement.classList.add('motion');
+
+// rise from the dark (with a timer fallback so it can never stay hidden)
+const intro=G.timeline({defaults:{ease:'expo.out'}})
+ .fromTo('.rise',{y:150,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:2})
+ .fromTo('.hero .glow',{opacity:0},{opacity:1,duration:2.2},.2)
+ .fromTo('.copy,.bar',{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:1.2,stagger:.1},.7);
+setTimeout(()=>{if(intro.progress()<1)intro.progress(1)},3200);
+
+G.set(q('.lbl'),{opacity:0});G.set(q('.strands'),{scaleY:.02,transformOrigin:'50% 73.68%'});
+const ht=G.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:'+=240%',pin:true,scrub:.6,anticipatePin:1}});
+ht.to('.copy>*',{autoAlpha:0,y:-40,duration:.12},0)
+  .to(q('.gback,.gfront'),{y:-170,scale:1.12,autoAlpha:0,duration:.34,ease:'power2.in'},.04)
+  .to(q('.esp'),{y:-150,rotation:-5,duration:.42,ease:'power2.out'},.1)
+  .to(q('.milk'),{y:-12,rotation:2.5,duration:.42,ease:'power2.out'},.1)
+  .to(q('.cond'),{y:150,rotation:-3.5,duration:.42,ease:'power2.out'},.1)
+  .to(q('.strands'),{scaleY:1,y:-12,duration:.42,ease:'power2.out'},.1)
+  .to(q('.floor'),{autoAlpha:0,duration:.2},.1)
+  .fromTo('.word',{scale:.78,opacity:.16},{scale:1,opacity:.95,duration:.45},.08)
+  .to(q('.lbl'),{opacity:1,duration:.12,stagger:.04},.4);
+q('.ice').forEach((e,i)=>{const c=ICE[i];ht.to(e,{x:c[3],y:c[4],rotation:c[5],duration:.48,ease:'power2.out'},.07)});
+// rush toward the camera
+ht.to(q('.lbl'),{opacity:0,duration:.06},.7)
+  .to(q('.strands'),{opacity:0,duration:.1},.7)
+  .to('#cup',{scale:3.6,filter:'blur(14px)',autoAlpha:0,duration:.3,ease:'power2.in'},.72)
+  .to('.word',{scale:2.8,autoAlpha:0,duration:.3,ease:'power2.in'},.72)
+  .to('.veil',{opacity:1,duration:.16},.86);
+
+// drinks: one pinned stage, each drink leaves upward blurred while the next comes in
+const S=[...document.querySelectorAll('.scene')].map(s=>({img:s.querySelector('img'),num:s.querySelector('.num'),txt:s.querySelector('.txt'),w:s.querySelectorAll('.w>span'),fl:s.querySelector('.float')}));
+S.forEach(s=>G.to(s.fl,{y:-12,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1}));
+const H=()=>innerHeight;
+const mt=G.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#menu',start:'top top',end:()=>'+='+(S.length-1)*H(),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+ snap:{snapTo:'labels',duration:{min:.2,max:.6},delay:.08,ease:'power1.inOut'},
+ onUpdate:self=>{document.getElementById('ci').textContent=pad(Math.round(self.progress*(S.length-1)))}}});
+mt.addLabel('s0',0);
+for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i],t=i-1;
+ mt.to(a.img,{y:()=>-H()*.42,scale:.82,autoAlpha:0,filter:'blur(12px)',duration:.5,ease:'power2.in'},t)
+   .to(a.txt,{y:-70,autoAlpha:0,duration:.38,ease:'power2.in'},t)
+   .to(a.num,{y:-160,autoAlpha:0,duration:.45,ease:'power2.in'},t)
+   .fromTo(b.img,{y:()=>H()*.5,scale:1.15,autoAlpha:0,filter:'blur(12px)'},{y:0,scale:1,autoAlpha:1,filter:'blur(0px)',duration:.55,ease:'power3.out'},t+.38)
+   .fromTo(b.num,{y:200,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'power3.out'},t+.38)
+   .fromTo(b.txt,{autoAlpha:0},{autoAlpha:1,duration:.1},t+.45)
+   .fromTo(b.w,{yPercent:115},{yPercent:0,duration:.34,stagger:.07,ease:'power3.out'},t+.45)
+   .addLabel('s'+i,t+1);
+}
+mt.to({},{duration:.001},S.length-1);
+
+// ending: a gentle scale-in (opacity is never touched, so it can't stay hidden)
+G.fromTo('.endin',{y:60,scale:.94},{y:0,scale:1,ease:'none',scrollTrigger:{trigger:'#end',start:'top bottom',end:'top 30%',scrub:.6}});
+addEventListener('load',()=>ST.refresh());
+});
+</script>
+</body>
+</html>
