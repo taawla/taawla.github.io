@@ -6,19 +6,21 @@
 <title>اختر الستايل · طاولة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&family=Lemonada:wght@600;700&family=Readex+Pro:wght@400;500;700&family=Changa:wght@500;700;800&family=Rubik:wght@400;500;700;800&family=Rakkas&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#ececec;color:#111;font:16px/1.5 Tajawal,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
 .intro h1{font:800 30px Almarai;margin:0}
 .intro p{margin:6px 0 22px;color:#555}
-.grid{display:grid;gap:22px}
+.grid{display:grid;gap:30px 22px}
 @media(min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lab{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 18px Almarai}
+.lab{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;font:700 18px Almarai}
 .lab b{width:34px;height:34px;border-radius:10px;background:#111;color:#fff;display:grid;place-items:center}
 .lab span{font:400 14px Tajawal;color:#666}
-.ph{border-radius:30px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);max-width:420px}
+.lab i{font:700 11px Tajawal;font-style:normal;padding:3px 9px;border-radius:99px;background:#d9f2e0;color:#16632f}
+.lab i.old{background:#e3e3e3;color:#555}
+.ph{border-radius:30px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);max-width:420px;position:relative}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
 .hero{padding:6px 18px 18px}
 .hero h2{margin:0;line-height:1.1}
@@ -30,9 +32,40 @@ body{margin:0;background:#ececec;color:#111;font:16px/1.5 Tajawal,sans-serif}
 .it h3{margin:0;font-size:17px}
 .it p{margin:3px 0 0;font-size:13px}
 .it .pr{font-weight:700;font-size:16px;margin-top:6px}
-.add{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:24px;line-height:1}
+.add{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:24px;line-height:1;flex:none}
 .bar{margin:6px 18px 18px;border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;font-weight:700}
 .fonts{font-size:13px;margin:10px 4px 0;color:#555}
+
+/* layout: two tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 18px 12px}
+.tile{border-radius:22px;padding:8px 8px 12px;position:relative}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+.tile h3{margin:10px 6px 0;font-size:16px;line-height:1.3}
+.tile .row{display:flex;justify-content:space-between;align-items:center;margin:6px 6px 0}
+.tile .pr{font-weight:700}
+.tile .add{width:34px;height:34px;font-size:20px}
+/* layout: printed text menu */
+.tx{margin:0 22px 8px;padding:12px 0}
+.tx .ln{display:flex;align-items:baseline;gap:8px}
+.tx h3{margin:0;font-size:19px}
+.tx .dots{flex:1;border-bottom:2px dotted currentColor;opacity:.35;transform:translateY(-5px)}
+.tx p{margin:2px 0 0;font-size:14px}
+/* layout: drink on a plate */
+.fl{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 18px 12px;padding:12px 14px 12px 12px;border-radius:24px}
+.plate{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;position:relative}
+.plate img{max-width:92px;max-height:96px;display:block;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.fl h3{margin:0;font-size:18px}.fl p{margin:3px 0 0;font-size:13px}.fl .pr{font-weight:700;margin-top:6px}
+/* layout: one big featured card */
+.feat{margin:0 18px 12px;border-radius:24px;overflow:hidden;position:relative}
+.feat img{width:100%;height:220px;object-fit:cover;display:block}
+.feat .cap{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.feat h3{margin:0;font-size:24px;line-height:1.15}.feat p{margin:2px 0 0;font-size:13px}
+/* layout: magazine rows */
+.mg{display:grid;grid-template-columns:auto minmax(0,1fr) 84px;gap:12px;align-items:start;margin:0 18px;padding:14px 0}
+.mg .n{font-size:44px;line-height:.9}
+.mg h3{margin:0;font-size:20px;line-height:1.2}.mg p{margin:4px 0 6px;font-size:13px}
+.mg img{width:84px;aspect-ratio:3/4;object-fit:cover;display:block}
+.mg .pr{font-weight:700}
 
 /* 1 Minimal white */
 .s1{background:#fff;color:#111;font-family:"IBM Plex Sans Arabic"}
@@ -73,26 +106,127 @@ body{margin:0;background:#ececec;color:#111;font:16px/1.5 Tajawal,sans-serif}
 .s4 .it{background:#163a2f;border:1px solid #24493d}.s4 .it h3{font-family:"El Messiri"}.s4 .it p{color:#94a79b}.s4 .pr{color:#d9b46a}
 .s4 .add{background:#d9b46a;color:#0f2a22;border-radius:50%}
 .s4 .bar{background:#d9b46a;color:#0f2a22;font-family:"El Messiri"}
+
+/* 5 Sadu heritage */
+.s5{background:#f4e8d2;color:#3b1d14;font-family:Cairo}
+.s5::before{content:"";display:block;height:22px;background:
+ linear-gradient(135deg,#9e2b25 25%,transparent 25%) -11px 0/22px 22px,
+ linear-gradient(225deg,#9e2b25 25%,transparent 25%) -11px 0/22px 22px,
+ linear-gradient(315deg,#2b1a14 25%,transparent 25%) 0 0/22px 22px,
+ linear-gradient(45deg,#2b1a14 25%,transparent 25%) 0 0/22px 22px,#e7c98f}
+.s5 .logo{font:700 28px "Aref Ruqaa";color:#9e2b25}
+.s5 .hero h2{font:700 40px/1.25 "Aref Ruqaa";color:#3b1d14}
+.s5 .hero p{color:#7a5a45}
+.s5 .ch span{border:1.5px solid #3b1d14;font-weight:600}.s5 .ch span.on{background:#9e2b25;color:#f4e8d2;border-color:#9e2b25}
+.s5 .it{background:#fbf3e4;border-inline-start:5px solid #9e2b25;border-radius:6px 18px 18px 6px}.s5 .it h3{font-weight:800}.s5 .it p{color:#866a55}.s5 .pr{color:#9e2b25}
+.s5 .add{background:#2b1a14;color:#e7c98f;border-radius:4px;transform:rotate(45deg)}.s5 .add>*{transform:rotate(-45deg)}
+.s5 .bar{background:#9e2b25;color:#f4e8d2;font-weight:800;border-radius:8px}
+
+/* 6 Printed paper */
+.s6{background:#f6f1e7;color:#1d1a16;font-family:Amiri;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:5px 5px}
+.s6 .top{border-bottom:1px solid #1d1a16;margin:0 18px;padding:18px 0 12px}
+.s6 .logo{font:700 26px Amiri;letter-spacing:.5px}
+.s6 .hero{text-align:center;padding:22px 22px 14px}
+.s6 .hero h2{font:700 36px/1.2 Amiri}
+.s6 .hero p{font-style:italic;color:#6b6257}
+.s6 .ch{justify-content:center;gap:4px}.s6 .ch span{padding:4px 10px;font-size:16px}.s6 .ch span.on{text-decoration:underline;text-underline-offset:6px;font-weight:700}
+.s6 .sec{text-align:center;font:700 14px Amiri;letter-spacing:3px;color:#8a1f1f;margin:6px 0 0}
+.s6 .tx{border-bottom:1px solid rgba(29,26,22,.15)}
+.s6 .tx p{color:#6b6257;font-style:italic}.s6 .tx .pr{font-weight:700;font-size:19px}
+.s6 .bar{background:none;border:1.5px solid #1d1a16;border-radius:0;font-family:Amiri;font-size:18px;margin-top:16px}
+
+/* 7 Soft pastel */
+.s7{background:#fbeff2;color:#3a2a3d;font-family:"Readex Pro"}
+.s7 .logo{font:700 20px Lemonada;color:#c2547a}
+.s7 .hero h2{font:700 30px/1.35 Lemonada}
+.s7 .hero p{color:#8a7590}
+.s7 .ch span{background:#fff;color:#8a7590}.s7 .ch span.on{background:#c9e9dd;color:#1f5c47}
+.s7 .tile{background:#fff;box-shadow:0 10px 24px -14px rgba(194,84,122,.5)}
+.s7 .tile:nth-child(2){background:#eef0ff}
+.s7 .tile h3{font-weight:500}.s7 .tile .pr{color:#c2547a}
+.s7 .add{background:#ffd6e2;color:#c2547a;border-radius:50%}
+.s7 .bar{background:#3a2a3d;color:#fbeff2;border-radius:99px}
+
+/* 8 Night orange (drinks on plates) */
+.s8{background:#121212;color:#f2f2f2;font-family:"Readex Pro"}
+.s8 .logo{font:800 22px Changa;color:#ff7a1a}
+.s8 .hero h2{font:800 40px/1.1 Changa;text-transform:none}
+.s8 .hero h2 em{font-style:normal;color:#ff7a1a}
+.s8 .hero p{color:#9a9a9a}
+.s8 .ch span{background:#1f1f1f;color:#bdbdbd}.s8 .ch span.on{background:#ff7a1a;color:#121212;font-weight:700}
+.s8 .fl{background:#1c1c1c}
+.s8 .plate{background:radial-gradient(circle at 50% 70%,#ff9a4d 0%,#ff7a1a 55%,#c44f00 100%)}
+.s8 .fl h3{font-family:Changa;font-weight:700}.s8 .fl p{color:#8d8d8d}.s8 .pr{color:#ff7a1a}
+.s8 .add{background:#2a2a2a;color:#ff7a1a;border-radius:50%}
+.s8 .bar{background:#ff7a1a;color:#121212;font-family:Changa}
+
+/* 9 Navy coastal */
+.s9{background:#f3f6fa;color:#0d2340;font-family:Rubik}
+.s9 .top{background:#0d2340;color:#fff;margin:0;padding:16px 18px}
+.s9 .logo{font:800 20px Rubik}
+.s9 .hero{background:#0d2340;color:#fff;padding:2px 18px 26px;border-radius:0 0 30px 30px;margin-bottom:16px}
+.s9 .hero h2{font:800 32px/1.2 Rubik}
+.s9 .hero p{color:#9fb3cf}
+.s9 .ch span{background:#fff;border:1px solid #d7e0ec;color:#47607f}.s9 .ch span.on{background:#2f7cf6;color:#fff;border-color:#2f7cf6}
+.s9 .feat .cap{background:linear-gradient(transparent,rgba(13,35,64,.92));color:#fff}
+.s9 .feat p{color:#c9d6e8}
+.s9 .it{background:#fff;box-shadow:0 6px 18px -12px rgba(13,35,64,.4)}.s9 .it h3{font-weight:700}.s9 .it p{color:#6a7d96}.s9 .pr{color:#2f7cf6}
+.s9 .add{background:#2f7cf6;color:#fff;border-radius:14px}
+.s9 .bar{background:#0d2340;color:#fff;border-radius:16px}
+
+/* 10 Editorial magazine */
+.s10{background:#f1eee9;color:#111;font-family:"IBM Plex Sans Arabic"}
+.s10 .top{border-bottom:3px solid #111;margin:0 18px;padding:16px 0 10px}
+.s10 .logo{font:400 26px Rakkas}
+.s10 .hero{padding:16px 18px 14px}
+.s10 .hero h2{font:400 50px/1.05 Rakkas}
+.s10 .hero h2 em{font-style:normal;color:#e0301e}
+.s10 .hero p{color:#555;border-inline-start:3px solid #e0301e;padding-inline-start:10px}
+.s10 .ch span{border-radius:0;padding:6px 12px;border:1.5px solid #111}.s10 .ch span.on{background:#111;color:#f1eee9}
+.s10 .mg{border-top:1px solid #111}
+.s10 .mg .n{font-family:Rakkas;color:#e0301e}
+.s10 .mg h3{font-weight:700}.s10 .mg p{color:#666}
+.s10 .mg img{filter:grayscale(.15) contrast(1.05)}
+.s10 .bar{background:#e0301e;color:#fff;border-radius:0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="intro"><h1>اختر الستايل</h1><p>كل واحد بألوانه وخطوطه الحقيقية. قل لي رقم اللي يعجبك، أو اخلط: مثلاً "ألوان 2 مع خطوط 1".</p></div>
+<div class="intro"><h1>اختر الستايل</h1><p>10 ستايلات، أول 4 هي نفسها اللي شفتها قبل، و6 جديدة. كل واحد بألوانه وخطوطه وطريقة عرضه الحقيقية. قل لي رقم اللي يعجبك، أو اخلط: مثلاً "ألوان 5 مع ترتيب 9".</p></div>
 <div class="grid" id="g"></div>
 </div>
 <script>
 {
+// [class, name, description, fonts, layout, heading]
 const S=[
- ['s1','أبيض بسيط','نظيف ورسمي، مثل تطبيقات أبل','Almarai + IBM Plex Sans Arabic'],
- ['s2','ترابي مختص','بيج وزيتوني، روح المحامص المختصة','Reem Kufi + Noto Naskh Arabic'],
- ['s3','جريء ومرح','ألوان فاقعة وحدود سوداء، للشباب','Lalezar + Baloo Bhaijaan 2'],
- ['s4','فخم','أخضر غامق وذهبي، راقي','El Messiri + Tajawal']];
-const it=[['لاتيه','إسبريسو مع حليب مبخّر','16','f202323017'],['آيس سبانش لاتيه','بالحليب المكثّف على ثلج','20','f141133109']];
-document.getElementById('g').innerHTML=S.map(([c,n,d,f],i)=>`<div><p class="lab"><b>${i+1}</b>${n}<span>${d}</span></p>
+ ['s1','أبيض بسيط','نظيف ورسمي، مثل تطبيقات أبل','Almarai + IBM Plex Sans Arabic','list'],
+ ['s2','ترابي مختص','بيج وزيتوني، روح المحامص المختصة','Reem Kufi + Noto Naskh Arabic','list'],
+ ['s3','جريء ومرح','ألوان فاقعة وحدود سوداء، للشباب','Lalezar + Baloo Bhaijaan 2','list'],
+ ['s4','فخم','أخضر غامق وذهبي، راقي','El Messiri + Tajawal','list'],
+ ['s5','تراثي سدو','نقشة السدو وأحمر وبيج، روح نجدية','Aref Ruqaa + Cairo','list'],
+ ['s6','منيو مطبوع','ورق وحبر بدون صور، مثل منيو المطاعم الكلاسيكية','Amiri','text'],
+ ['s7','باستيل ناعم','وردي ونعناعي، بطاقات كبيرة، يناسب الحلا','Lemonada + Readex Pro','tiles'],
+ ['s8','ليلي برتقالي','أسود وبرتقالي، المشروب على صحن ملوّن','Changa + Readex Pro','plate'],
+ ['s9','أزرق بحري','كحلي وأبيض، صنف مميّز بصورة كبيرة فوق','Rubik','feat'],
+ ['s10','مجلة','أرقام كبيرة وخط عريض وأحمر، مثل صفحة مجلة','Rakkas + IBM Plex Sans Arabic','mag']];
+const it=[['لاتيه','إسبريسو مع حليب مبخّر','16','f202323017','lat'],['آيس سبانش لاتيه','بالحليب المكثّف على ثلج','20','f141133109','isl']];
+const photo=im=>`../darb/img/photo-${im}-500.jpg`;
+const add='<span class="add"><span>+</span></span>';
+const L={
+ list:()=>it.map(([a,b,p,im])=>`<div class="it"><img src="${photo(im)}" alt="${a}"><div><h3>${a}</h3><p>${b}</p><div class="pr">${p} ر.س</div></div>${add}</div>`).join(''),
+ text:()=>`<p class="sec">مشروبات حارة وباردة</p>`+it.map(([a,b,p])=>`<div class="tx"><div class="ln"><h3>${a}</h3><span class="dots"></span><span class="pr">${p}</span></div><p>${b}</p></div>`).join(''),
+ tiles:()=>`<div class="tiles">`+it.map(([a,b,p,im])=>`<div class="tile"><img src="${photo(im)}" alt="${a}"><h3>${a}</h3><div class="row"><span class="pr">${p} ر.س</span>${add}</div></div>`).join('')+`</div>`,
+ plate:()=>it.map(([a,b,p,im,k])=>`<div class="fl"><div class="plate"><img src="../darb-intro/img/${k}.webp" alt="${a}"></div><div><h3>${a}</h3><p>${b}</p><div class="pr">${p} ر.س</div></div>${add}</div>`).join(''),
+ feat:()=>{const [a,b,p,im]=it[1],[c,d,q,im2]=it[0];return `<div class="feat"><img src="${photo(im)}" alt="${a}"><div class="cap"><div><p>الأكثر طلباً</p><h3>${a}</h3><p>${p} ر.س</p></div>${add}</div></div>
+   <div class="it"><img src="${photo(im2)}" alt="${c}"><div><h3>${c}</h3><p>${d}</p><div class="pr">${q} ر.س</div></div>${add}</div>`},
+ mag:()=>it.map(([a,b,p,im],i)=>`<div class="mg"><span class="n">0${i+1}</span><div><h3>${a}</h3><p>${b}</p><span class="pr">${p} ر.س</span></div><img src="${photo(im)}" alt="${a}"></div>`).join('')
+};
+const head=c=>c==='s8'?'قهوتك تجيك <em>وأنت جالس</em>':c==='s10'?'قهوتك تجيك <em>وأنت جالس.</em>':'قهوتك تجيك وأنت جالس';
+document.getElementById('g').innerHTML=S.map(([c,n,d,f,l],i)=>`<div><p class="lab"><b>${i+1}</b>${n}<span>${d}</span>${i<4?'<i class="old">من قبل</i>':'<i>جديد</i>'}</p>
 <div class="ph ${c}"><div class="top"><span class="logo">قهوة الدرب</span><span style="font-size:13px;opacity:.7">مفتوح الآن</span></div>
-<div class="hero"><h2>قهوتك تجيك وأنت جالس</h2><p>اختر، خصّص، وأرسل طلبك من طاولتك.</p></div>
+<div class="hero"><h2>${head(c)}</h2><p>اختر، خصّص، وأرسل طلبك من طاولتك.</p></div>
 <div class="ch"><span class="on">الكل</span><span>حارة</span><span>باردة</span><span>الحلا</span></div>
-${it.map(([a,b,p,im])=>`<div class="it"><img src="../darb/img/photo-${im}-500.jpg" alt="${a}"><div><h3>${a}</h3><p>${b}</p><div class="pr">${p} ر.س</div></div><span class="add">+</span></div>`).join('')}
+${L[l]()}
 <div class="bar"><span>سلّتك · 2</span><span>36 ر.س</span></div></div>
 <p class="fonts">الخطوط: ${f}</p></div>`).join('');
 }
