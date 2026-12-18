@@ -34,6 +34,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .top{display:flex;align-items:center;gap:12px;padding-block:max(16px,env(safe-area-inset-top)) 6px;position:relative;z-index:1}
 .mark{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font:800 21px Rubik}
 .brand b{display:block;font-weight:700;font-size:18px}
+.wa-top{margin-inline-start:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:500;font-size:14px;transition:background .2s,transform .15s}
+.wa-top svg{width:18px;height:18px;color:#3ccf8e}
+.wa-top:active{transform:scale(.96)}
+@media (hover:hover){.wa-top:hover{background:rgba(255,255,255,.18)}}
+.wa-top span{direction:ltr}
+@media (max-width:359px){.wa-top span{display:none}}
 .brand span{font-size:13px;color:#a9bcd8;display:flex;align-items:center;gap:6px}
 .brand i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(60,207,142,.18)}
 .brand .off i{background:#ff8a5c;box-shadow:0 0 0 4px rgba(255,138,92,.18)}
@@ -223,6 +229,7 @@ footer a{color:var(--acc)}
   <div class="top">
     <div class="mark" aria-hidden="true">د</div>
     <div class="brand"><b>قهوة الدرب</b><span id="live"><i></i><em id="ltxt" style="font-style:normal">…</em></span></div>
+    <a class="wa-top" href="https://wa.me/966542175455" target="_blank" rel="noopener" aria-label="راسلنا واتساب 0542175455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.4 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>0542175455</span></a>
   </div>
   <section class="hero">
     <h1 class="h-in">قهوتك تجيك <em>وأنت جالس.</em></h1>
@@ -241,6 +248,7 @@ footer a{color:var(--acc)}
   <p class="none" id="none">ما لقينا شي بهالاسم، جرّب كلمة ثانية.</p>
 
   <footer>
+    <p>للطلبات والاستفسار: <a href="https://wa.me/966542175455" target="_blank" rel="noopener">واتساب <span dir="ltr">0542175455</span></a></p>
     <p>نموذج تجريبي من طاولة: الاسم والأسعار والصور للعرض فقط.</p>
     <p>الصور من Wikimedia Commons: Abdulrohmatt (CC BY-SA 4.0)، Jubair1985 (CC0)، Ivan Radic (CC BY 2.0)، Klientos (CC BY-SA 4.0)، Tajeshwarr Singh (CC BY-SA 4.0)، Neha Deshmukh (CC0)، أدوّن وأوثق أيامي بالصور (CC BY 2.0)، Pixabay (CC0)، Ilikefood (PD)، Bryan Ochalla (CC BY-SA 2.0)، TricksterWildcat (CC BY-SA 4.0)، Peachyeung316 (CC BY-SA 4.0)، Shixart1985 (CC BY 2.0)</p>
   </footer>
