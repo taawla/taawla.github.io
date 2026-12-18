@@ -369,7 +369,7 @@ const renderCart=()=>{const b=$('#cbody');if(!cart.length){b.innerHTML='<p class
  <div class="fl"><label>رقم الطاولة<input id="tb" inputmode="numeric" maxlength="3" placeholder="مثلاً 7" value="${form.t}"></label><label>ملاحظة<input id="nt" maxlength="80" placeholder="بدون سكر…"></label></div>
  <div class="acts"><a class="btn p" id="wa" target="_blank" rel="noopener" href="#">${ic.wa}أرسل الطلب</a><button class="btn" type="button" id="show">${ic.screen}اعرضه للكاشير</button><button class="btn g" type="button" id="clr">امسح السلة</button></div>`;
  $('#nt').value=form.note;
- const upd=()=>{form.t=$('#tb').value.replace(/\D/g,'');form.note=$('#nt').value;$('#wa').href='https://wa.me/966555000000?text='+encodeURIComponent(waText())};
+ const upd=()=>{form.t=$('#tb').value.replace(/\D/g,'');form.note=$('#nt').value;$('#wa').href='https://wa.me/966542175455?text='+encodeURIComponent(waText())};
  $('#tb').addEventListener('input',upd);$('#nt').addEventListener('input',upd);upd()};
 $('#cbody').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){const l=cart[+b.dataset.l];l.q+= +b.dataset.d;if(l.q<=0)cart.splice(+b.dataset.l,1);save();update(true);if(!cart.length)setTimeout(closeSheet,400);return}
  if(e.target.closest('#clr')){cart=[];save();update();closeSheet()}
