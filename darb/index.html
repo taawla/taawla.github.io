@@ -209,6 +209,15 @@ footer a{color:var(--acc)}
 .cash li small{display:block;font-weight:400;font-size:16px;color:var(--mut)}
 .cash .gt{margin-top:auto;display:flex;justify-content:space-between;font-weight:800;font-size:clamp(32px,8vw,54px);padding-top:16px}
 
+.trk{position:fixed;inset-inline:max(12px,4vw);bottom:max(14px,env(safe-area-inset-bottom));z-index:31;max-width:620px;margin:0 auto;background:var(--navy);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 22px 50px -14px rgba(13,35,64,.7);transform:translateY(170%);transition:transform .5s var(--ease)}
+.trk.on{transform:none}
+.trk .h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.trk b{font-size:17px}
+.trk .x{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.12)}
+.trk .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.trk .steps span{font-size:12.5px;color:#a9bcd8;padding-top:8px;border-top:4px solid rgba(255,255,255,.15);transition:color .3s,border-color .3s}
+.trk .steps span.on{color:#fff;border-top-color:var(--sky)}
+.trk .steps span.ok{border-top-color:var(--ok)}
 .toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;z-index:60;background:var(--navy);color:#fff;font-weight:500;font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(13,35,64,.6);white-space:nowrap;transform:translate(-50%,-180%);transition:transform .4s var(--ease)}
 .toast.on{transform:translate(-50%,0)}
 .fly{position:fixed;left:0;top:0;z-index:70;width:60px;height:60px;border-radius:18px;object-fit:cover;pointer-events:none;box-shadow:0 10px 24px rgba(13,35,64,.4)}
@@ -222,6 +231,7 @@ footer a{color:var(--acc)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
 </head>
 <body>
 <header class="head">
@@ -265,6 +275,7 @@ footer a{color:var(--acc)}
   <ul id="cl"></ul>
   <div class="gt"><span>المجموع</span><span id="cg"></span></div>
 </div>
+<div class="trk" id="trk" role="status" aria-live="polite"><div class="h"><b id="trk-t">طلبك وصل</b><button class="x" type="button" id="trk-x" aria-label="إخفاء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="steps"><span data-s="new">وصل للكاشير</span><span data-s="prep">يحضّرونه</span><span data-s="ready">جاهز</span></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 
@@ -376,15 +387,35 @@ const renderCart=()=>{const b=$('#cbody');if(!cart.length){b.innerHTML='<p class
  b.innerHTML=`<ul class="lines">${cart.map((l,ix)=>{const i=all[l.id],d=desc(i,l.sel);return `<li><img src="${IMG(i.img)}" alt=""><div><div class="nm">${i.n}</div><div class="ds">${d?d+' · ':''}${unit(i,l.sel)} ر.س</div></div><div class="step"><button type="button" data-l="${ix}" data-d="1" aria-label="زِد">${ic.plus}</button><b>${l.q}</b><button type="button" data-l="${ix}" data-d="-1" aria-label="نقّص">${ic.minus}</button></div></li>`}).join('')}</ul>
  <div class="tot"><span>المجموع</span><b>${s} ر.س</b></div><p class="vat">شامل ضريبة القيمة المضافة</p>
  <div class="fl"><label>رقم الطاولة<input id="tb" inputmode="numeric" maxlength="3" placeholder="مثلاً 7" value="${form.t}"></label><label>ملاحظة<input id="nt" maxlength="80" placeholder="بدون سكر…"></label></div>
- <div class="acts"><a class="btn p" id="wa" target="_blank" rel="noopener" href="#">${ic.wa}أرسل الطلب</a><button class="btn" type="button" id="show">${ic.screen}اعرضه للكاشير</button><button class="btn g" type="button" id="clr">امسح السلة</button></div>`;
+ <div class="acts"><button class="btn p" type="button" id="send">أرسل الطلب</button><a class="btn" id="wa" target="_blank" rel="noopener" href="#">${ic.wa}أرسله على الواتساب</a><button class="btn" type="button" id="show">${ic.screen}اعرضه للكاشير</button><button class="btn g" type="button" id="clr">امسح السلة</button></div>`;
  $('#nt').value=form.note;
  const upd=()=>{form.t=$('#tb').value.replace(/\D/g,'');form.note=$('#nt').value;$('#wa').href='https://wa.me/966542175455?text='+encodeURIComponent(waText())};
  $('#tb').addEventListener('input',upd);$('#nt').addEventListener('input',upd);upd()};
 $('#cbody').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){const l=cart[+b.dataset.l];l.q+= +b.dataset.d;if(l.q<=0)cart.splice(+b.dataset.l,1);save();update(true);if(!cart.length)setTimeout(closeSheet,400);return}
  if(e.target.closest('#clr')){cart=[];save();update();closeSheet()}
  if(e.target.closest('#show'))showCash();
+ if(e.target.closest('#send'))sendOrder(e.target.closest('#send'));
  if(e.target.closest('#wa'))setTimeout(()=>{cart=[];form.t='';form.note='';update();closeSheet();toast('تم إرسال طلبك ✓')},600)});
 $('#cbar').addEventListener('click',()=>{renderCart();openSheet($('#csheet'))});
+
+/* send to the orders screen (test link: public MQTT broker; a real café moves to Firebase) */
+const OROOT='taawla/darb-baad8e14f50694df1f8a';let mq=null,trkId=null;
+const mqConn=()=>new Promise((ok,no)=>{if(mq&&mq.connected)return ok(mq);if(!window.mqtt)return no();
+ mq=mq||mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{clientId:'darb-menu-'+Math.random().toString(16).slice(2,10),reconnectPeriod:2000,connectTimeout:8000});
+ const t=setTimeout(()=>no(),9000);mq.once('connect',()=>{clearTimeout(t);ok(mq)});
+ if(!mq._hooked){mq._hooked=1;mq.on('message',(topic,buf)=>{const id=topic.split('/').pop(),txt=buf.toString();if(id!==trkId||!txt)return;let d;try{d=JSON.parse(txt)}catch(x){return}stepTo(d.s)})}});
+const stepTo=s=>{const el=$('#trk'),id=trkId;if(s==='done'){el.classList.remove('on');return}
+ const k=['new','prep','ready'].indexOf(s);el.querySelectorAll('[data-s]').forEach((x,i)=>{x.classList.toggle('on',i<=k);x.classList.toggle('ok',s==='ready'&&i<=k)});
+ $('#trk-t').textContent=s==='new'?`طلب #${id} وصل للكاشير`:s==='prep'?`طلب #${id} يحضّرونه الحين ☕`:`طلب #${id} جاهز ✓`;
+ if(s==='ready'){toast(`طلبك #${id} جاهز ✓`);if(navigator.vibrate)navigator.vibrate(200)}};
+$('#trk-x').addEventListener('click',()=>$('#trk').classList.remove('on'));
+const sendOrder=async btn=>{if(!cart.length)return;btn.disabled=true;btn.textContent='يرسل…';
+ const id=String(100+Math.floor(Math.random()*900));
+ const d={id,at:Date.now(),t:form.t,note:form.note,total:totals().s,items:cart.map(l=>{const i=all[l.id];return {n:i.n,q:l.q,d:desc(i,l.sel),u:unit(i,l.sel)}})};
+ try{const c=await mqConn();await new Promise((ok,no)=>c.publish(OROOT+'/orders/'+id,JSON.stringify(d),{qos:1,retain:true},e=>e?no(e):ok()));
+  if(trkId)c.unsubscribe(OROOT+'/status/'+trkId);trkId=id;c.subscribe(OROOT+'/status/'+id,{qos:1});
+  cart=[];form.t='';form.note='';update();closeSheet();stepTo('new');$('#trk').classList.add('on')}
+ catch(x){btn.disabled=false;btn.textContent='أرسل الطلب';toast('ما قدرنا نرسل، جرّب الواتساب')}};
 
 /* cashier */
 const showCash=()=>{$('#ctb').textContent=form.t?`طاولة رقم ${form.t}`:'بدون رقم طاولة';const L=$('#cl');L.innerHTML='';
