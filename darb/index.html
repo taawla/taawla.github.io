@@ -318,9 +318,10 @@ $('#chips').innerHTML=`<button class="chip on" type="button" data-c="all">${ic.a
 $('#menu').innerHTML=cats.map(c=>`<section class="cat" id="c-${c.id}"><h2>${c.t}</h2><div class="grid">${c.items.map(i=>`<article class="item" data-open="${i.id}" tabindex="0" aria-label="${i.n}" data-s="${i.n} ${i.d} ${c.t}"><div class="ph"><img src="${IMG(i.img)}" alt="${i.n}" loading="lazy" width="104" height="104"></div><div><h3>${i.n}${i.hot?'<span class="qb">الأكثر طلباً</span>':''}</h3><p>${i.d}</p><div class="row"><span class="pr">${i.p}<small>ر.س</small></span>${qa(i.id)}</div></div></article>`).join('')}</div></section>`).join('');
 
 /* ---------- cart state ---------- */
-const KEY='darb-cart-v2';let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+/* the cart lives only while the page is open: a refresh or a new visit starts empty */
+let cart=[];try{localStorage.removeItem('darb-cart-v2')}catch(e){}
 cart=cart.filter(l=>all[l.id]&&l.q>0);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
+const save=()=>{};
 const defSel=i=>(i.o||[]).map(o=>OPTS[o].d);
 const extra=(i,sel)=>(i.o||[]).reduce((s,o,k)=>s+OPTS[o].c[sel[k]][1],0);
 const unit=(i,sel)=>i.p+extra(i,sel);
@@ -381,7 +382,8 @@ const renderCart=()=>{const b=$('#cbody');if(!cart.length){b.innerHTML='<p class
  $('#tb').addEventListener('input',upd);$('#nt').addEventListener('input',upd);upd()};
 $('#cbody').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){const l=cart[+b.dataset.l];l.q+= +b.dataset.d;if(l.q<=0)cart.splice(+b.dataset.l,1);save();update(true);if(!cart.length)setTimeout(closeSheet,400);return}
  if(e.target.closest('#clr')){cart=[];save();update();closeSheet()}
- if(e.target.closest('#show'))showCash()});
+ if(e.target.closest('#show'))showCash();
+ if(e.target.closest('#wa'))setTimeout(()=>{cart=[];form.t='';form.note='';update();closeSheet();toast('تم إرسال طلبك ✓')},600)});
 $('#cbar').addEventListener('click',()=>{renderCart();openSheet($('#csheet'))});
 
 /* cashier */
