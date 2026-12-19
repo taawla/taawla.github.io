@@ -106,6 +106,10 @@ const render=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}c
  $('#cS').innerHTML=money(s);$('#cB').hidden=!n;$('#cF').hidden=!n};
 const addLine=(id,v,q)=>{const l=cart.find(x=>x.id===id&&x.v===v);l?l.q+=q:cart.push({id,v,q});render()};
 $('#cL').addEventListener('click',e=>{const b=e.target.closest('[data-cq]');if(!b)return;const i=+b.dataset.cq;cart[i].q+=+b.dataset.d;if(cart[i].q<1)cart.splice(i,1);render()});
+/* empty the cart: a second tap within 3.5 s confirms */
+{const b=$('#cE');let t=0;const calm=()=>{clearTimeout(t);t=0;b.textContent='إفراغ السلة'};
+ b.addEventListener('click',()=>{if(!t){b.textContent='متأكد؟ اضغط مرة ثانية';t=setTimeout(calm,3500);return}calm();cart=[];render();$('#csheet').focus({preventScroll:true})});
+ $('#cL').addEventListener('click',calm);$$('[data-cart]').forEach(x=>x.addEventListener('click',calm))}
 $('#cGo').addEventListener('click',()=>{hideS();toast('نموذج عرض: الطلب ما ينرسل')});
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1900)};
 
