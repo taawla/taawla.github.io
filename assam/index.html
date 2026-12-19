@@ -643,20 +643,28 @@ if(anim){
  G.fromTo('.hero .in',{y:0},{y:-60,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  /* ===== tea pour: real video frames drawn on a canvas, tied to the scroll ===== */
  (()=>{const N=124,can=$('#jCan'),ctx=can.getContext('2d'),imgs=[];const st={f:0};let last=-1;
-  const src=i=>'tea2/f'+String(i+1).padStart(3,'0')+'.webp';
-  const load=()=>{for(let i=0;i<N;i++){if(imgs[i])continue;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===0||Math.round(st.f)===i)draw(true)};imgs[i]=im}};
+  const DIR=innerWidth/innerHeight<1.05?'tea3m/f':'tea3/f',src=i=>DIR+String(i+1).padStart(3,'0')+'.webp';
+  const load=()=>{const order=[];for(const a of [0,2,1,3])for(let i=a;i<N;i+=4)order.push(i);for(const i of order){if(imgs[i])continue;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===0||Math.abs(st.f-i)<4)draw(true)};imgs[i]=im}};
   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){load();io.disconnect()}},{rootMargin:'300% 0px'});io.observe($('#journey'));
-  const size=()=>{const d=Math.min(devicePixelRatio||1,2);can.width=can.clientWidth*d;can.height=can.clientHeight*d;draw(true)};
+  const size=()=>{const d=Math.min(devicePixelRatio||1,innerWidth/innerHeight<1.05?3:2);can.width=Math.round(can.clientWidth*d);can.height=Math.round(can.clientHeight*d);ctx.imageSmoothingQuality='high';draw(true)};
   let edge=null;const rgb=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
   function sample(im){const o=document.createElement('canvas');o.width=8;o.height=60;const x=o.getContext('2d');x.drawImage(im,0,0,im.naturalWidth*.6,im.naturalHeight,0,0,8,60);const row=y=>{const d=x.getImageData(0,y,8,2).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;return[r/n|0,g/n|0,b/n|0]};return[row(0),row(58)]}
   function pick(i){for(let k=0;k<N;k++){const a=imgs[i-k],b=imgs[i+k];if(a&&a.complete&&a.naturalWidth)return a;if(b&&b.complete&&b.naturalWidth)return b}return null}
-  function draw(force){const i=Math.max(0,Math.min(N-1,Math.round(st.f)));if(i===last&&!force)return;const im=pick(i);if(!im)return;last=i;
-   const W=can.width,H=can.height,iw=im.naturalWidth,ih=im.naturalHeight,BG='#fbfbfb';
+  /* frames around the current one are decoded ahead of time, so a full-size frame never stutters the scroll */
+  const bmp=new Map(),busy=new Set();let dir=1;
+  const ahead=i=>{if(!window.createImageBitmap)return;for(const [k,b] of bmp)if(k<i-(dir>0?3:7)||k>i+(dir>0?7:3)){b.close();bmp.delete(k)}
+   for(let k=0;k<6;k++){const j=i+k*dir,im=imgs[j];if(!im||!im.complete||!im.naturalWidth||bmp.has(j)||busy.has(j))continue;busy.add(j);
+    createImageBitmap(im).then(b=>{busy.delete(j);if(Math.abs(j-last)>7){b.close();return}bmp.set(j,b);if(j===last)draw(true)}).catch(()=>busy.delete(j))}};
+  function draw(force){const i=Math.max(0,Math.min(N-1,Math.round(st.f)));if(i===last&&!force)return;if(i!==last)dir=i<last?-1:1;
+   const im=bmp.get(i)||pick(i);if(!im)return;last=i;ahead(i);
+   const W=can.width,H=can.height,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,BG='#fbfbfb';
    ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
    let s,dx,dy;
    if(W/H<1.05){s=W/iw;dx=0;dy=Math.min(H*.07,H-ih*s-H*.24)}
    else{s=H/ih*1.02;dx=W*.32-iw*s/2;dy=(H-ih*s)/2}
    const dw=iw*s,dh=ih*s;ctx.drawImage(im,dx,dy,dw,dh);
+   /* the clip ends in a straight line above the splash: let the leaves fade out there */
+   const ty=dy+dh*.284,th=dh*.06,ft=ctx.createLinearGradient(0,ty,0,ty+th);ft.addColorStop(0,'rgba(251,251,251,1)');ft.addColorStop(.25,'rgba(251,251,251,.85)');ft.addColorStop(1,'rgba(251,251,251,0)');ctx.fillStyle=ft;ctx.fillRect(dx,dy-1,dw,ty-dy+th+1);
    /* melt the reflection and the frame edges into the page */
    const fb=ctx.createLinearGradient(0,dy+dh*.78,0,dy+dh);fb.addColorStop(0,'rgba(251,251,251,0)');fb.addColorStop(1,'rgba(251,251,251,1)');ctx.fillStyle=fb;ctx.fillRect(0,dy+dh*.78,W,dh*.22+2);
    if(W/H>=1.05){const e=dw*.12;let g=ctx.createLinearGradient(dx,0,dx+e,0);g.addColorStop(0,'rgba(251,251,251,1)');g.addColorStop(1,'rgba(251,251,251,0)');ctx.fillStyle=g;ctx.fillRect(dx-1,0,e+1,H);
@@ -690,7 +698,7 @@ if(anim){
  if(matchMedia('(hover:hover)').matches)$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();G.to(b,{x:(e.clientX-r.left-r.width/2)*.18,y:(e.clientY-r.top-r.height/2)*.3,duration:.4,ease:'power3.out'})});b.addEventListener('pointerleave',()=>G.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
  addEventListener('load',()=>ScrollTrigger.refresh());
 }else{$$('[data-count]').forEach(el=>el.textContent=el.dataset.count);
- $('#journey').classList.add('static');const im=new Image();im.onload=()=>{const c=$('#jCan');c.width=c.clientWidth;c.height=c.clientHeight;const k=Math.max(c.width/im.width,c.height/im.height);c.getContext('2d').drawImage(im,(c.width-im.width*k)/2,(c.height-im.height*k)/2,im.width*k,im.height*k)};im.src='tea2/f124.webp'}
+ $('#journey').classList.add('static');const im=new Image();im.onload=()=>{const c=$('#jCan');c.width=c.clientWidth;c.height=c.clientHeight;const k=Math.max(c.width/im.width,c.height/im.height);c.getContext('2d').drawImage(im,(c.width-im.width*k)/2,(c.height-im.height*k)/2,im.width*k,im.height*k)};im.src='tea3/f124.webp'}
 </script>
 </body>
 </html>
