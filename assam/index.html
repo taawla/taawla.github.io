@@ -276,7 +276,7 @@ footer a{display:block;padding:3px 0;transition:color .25s,transform .3s var(--e
 .demo{position:fixed;z-index:44;bottom:max(14px,env(safe-area-inset-bottom));left:14px;background:rgba(43,33,24,.82);color:#e9dcc6;font:500 11px 'Readex Pro';padding:6px 12px;border-radius:99px;backdrop-filter:blur(6px);pointer-events:none;transition:opacity .3s}
 body.has-cart .demo{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 72px)}
 .fly{position:fixed;z-index:95;width:70px;height:70px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.rv{will-change:transform}
+.rv{}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -642,21 +642,32 @@ if(anim){
  G.to('#heroBg',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  G.fromTo('.hero .in',{y:0},{y:-60,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  /* ===== tea pour: real video frames drawn on a canvas, tied to the scroll ===== */
- (()=>{const N=124,can=$('#jCan'),ctx=can.getContext('2d'),imgs=[];const st={f:0};let last=-1;
+ (()=>{const N=124,can=$('#jCan'),ctx=can.getContext('2d'),files=[];const st={f:0};let last=-1;
   const DIR=innerWidth/innerHeight<1.05?'tea3m/f':'tea3/f',src=i=>DIR+String(i+1).padStart(3,'0')+'.webp';
-  const load=()=>{const order=[];for(const a of [0,2,1,3])for(let i=a;i<N;i+=4)order.push(i);for(const i of order){if(imgs[i])continue;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===0||Math.abs(st.f-i)<4)draw(true)};imgs[i]=im}};
-  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){load();io.disconnect()}},{rootMargin:'300% 0px'});io.observe($('#journey'));
+  /* Memory: the frames stay compressed (a few MB). Only the ones around the current position are decoded,
+     and they are freed as soon as the scroll moves on. Decoding all 124 takes over 900 MB and crashes phones. */
+  const bmp=new Map(),busy=new Set();let dir=1,near=false,loading=false;
+  const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=no;im.src=u});
+  const free=b=>b.close?b.close():b.src='';
+  const target=()=>Math.max(0,Math.min(N-1,Math.round(st.f)));
+  const keep=k=>{const d=(k-target())*dir;return near&&d>=-2&&d<=5};
+  const tidy=()=>{const t=target();let best=null;if(near)for(const k of bmp.keys())if(best===null||Math.abs(k-t)<Math.abs(best-t))best=k;
+   for(const [k,b] of bmp)if(!keep(k)&&k!==best){free(b);bmp.delete(k)}};
+  const pump=()=>{if(!near)return;const t=target();
+   for(const o of [0,1,2,3,4,5,-1,-2]){if(busy.size>=2)return;const j=t+o*dir;if(!files[j]||bmp.has(j)||busy.has(j))continue;busy.add(j);
+    decode(files[j]).then(b=>{busy.delete(j);if(keep(j)||(near&&!bmp.size)){bmp.set(j,b);draw()}else free(b);pump()}).catch(()=>{busy.delete(j);files[j]=null})}
+   /* frame not downloaded yet: use the closest one that is */
+   if(!files[t]&&!bmp.size&&!busy.size)for(let k=1;k<N;k++){const j=files[t-k]?t-k:files[t+k]?t+k:-1;if(j<0)continue;busy.add(j);decode(files[j]).then(b=>{busy.delete(j);if(near){bmp.set(j,b);draw()}else free(b);pump()}).catch(()=>{busy.delete(j);files[j]=null});break}};
+  /* every 4th frame first, six downloads at a time */
+  const load=()=>{if(loading)return;loading=true;const order=[];for(const a of [0,2,1,3])for(let i=a;i<N;i+=4)order.push(i);
+   const next=async()=>{while(order.length){const i=order.shift();try{const r=await fetch(src(i));if(r.ok){files[i]=await r.blob();if(Math.abs(i-target())<6)pump()}}catch(e){}}};for(let k=0;k<6;k++)next()};
+  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)load()},{rootMargin:'300% 0px'}).observe($('#journey'));
+  new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;if(near){pump();draw(true)}else tidy()},{rootMargin:'60% 0px'}).observe($('#journey'));
   const size=()=>{const d=Math.min(devicePixelRatio||1,innerWidth/innerHeight<1.05?3:2);can.width=Math.round(can.clientWidth*d);can.height=Math.round(can.clientHeight*d);ctx.imageSmoothingQuality='high';draw(true)};
-  let edge=null;const rgb=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
-  function sample(im){const o=document.createElement('canvas');o.width=8;o.height=60;const x=o.getContext('2d');x.drawImage(im,0,0,im.naturalWidth*.6,im.naturalHeight,0,0,8,60);const row=y=>{const d=x.getImageData(0,y,8,2).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;return[r/n|0,g/n|0,b/n|0]};return[row(0),row(58)]}
-  function pick(i){for(let k=0;k<N;k++){const a=imgs[i-k],b=imgs[i+k];if(a&&a.complete&&a.naturalWidth)return a;if(b&&b.complete&&b.naturalWidth)return b}return null}
-  /* frames around the current one are decoded ahead of time, so a full-size frame never stutters the scroll */
-  const bmp=new Map(),busy=new Set();let dir=1;
-  const ahead=i=>{if(!window.createImageBitmap)return;for(const [k,b] of bmp)if(k<i-(dir>0?3:7)||k>i+(dir>0?7:3)){b.close();bmp.delete(k)}
-   for(let k=0;k<6;k++){const j=i+k*dir,im=imgs[j];if(!im||!im.complete||!im.naturalWidth||bmp.has(j)||busy.has(j))continue;busy.add(j);
-    createImageBitmap(im).then(b=>{busy.delete(j);if(Math.abs(j-last)>7){b.close();return}bmp.set(j,b);if(j===last)draw(true)}).catch(()=>busy.delete(j))}};
-  function draw(force){const i=Math.max(0,Math.min(N-1,Math.round(st.f)));if(i===last&&!force)return;if(i!==last)dir=i<last?-1:1;
-   const im=bmp.get(i)||pick(i);if(!im)return;last=i;ahead(i);
+  function draw(force){const t=target();if(st.p!==undefined&&t!==st.p)dir=t<st.p?-1:1;st.p=t;
+   let i=-1;for(const k of bmp.keys())if(i<0||Math.abs(k-t)<Math.abs(i-t))i=k;
+   if(i>=0&&(i!==last||force))paint(bmp.get(i),i);tidy();pump()}
+  function paint(im,i){last=i;
    const W=can.width,H=can.height,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,BG='#fbfbfb';
    ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
    let s,dx,dy;
