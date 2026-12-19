@@ -45,7 +45,8 @@ if(anim){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersectin
 /* ---------- smooth scroll (mouse only: phones keep their own) ---------- */
 let lenis=null;
 if(window.Lenis&&FINE&&anim){lenis=new Lenis({lerp:.12});lenis.on('scroll',()=>ScrollTrigger.update());G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
-const goTo=y=>lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:RM?'auto':'smooth'});
+let unhold=()=>{};
+const goTo=y=>{unhold();return lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:RM?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();goTo(a.getAttribute('href')==='#top'?0:t.getBoundingClientRect().top+scrollY+(t.id==='shop'?46:36))});
 
 /* ---------- the scene: tea lit from behind ---------- */
@@ -58,15 +59,15 @@ let paintScene=()=>{};
  const bmp=new Map(),busy=new Set();let dir=1,near=true,prev=0,loading=false;
  const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=no;im.src=u});
  const free=b=>b.close?b.close():b.src='',target=()=>Math.max(0,Math.min(N-1,Math.round(L.f)));
- const keep=k=>{const d=(k-target())*dir;return near&&d>=-2&&d<=5};
+ const keep=k=>{const d=(k-target())*dir;return near&&d>=-1&&d<=10};
  const best=()=>{const t=target();let i=-1;for(const k of bmp.keys())if(i<0||Math.abs(k-t)<Math.abs(i-t))i=k;return i};
  const tidy=()=>{const b0=best();for(const [k,b] of bmp)if(!keep(k)&&(k!==b0||!near)){free(b);bmp.delete(k)}};
  const take=j=>{busy.add(j);decode(files[j]).then(b=>{busy.delete(j);if(near&&(keep(j)||!bmp.size)){bmp.set(j,b);paint()}else free(b);pump()}).catch(()=>{busy.delete(j);files[j]=null})};
- const pump=()=>{if(!near)return;const t=target();for(const o of [0,1,2,3,4,5,-1,-2]){if(busy.size>=2)return;const j=t+o*dir;if(files[j]&&!bmp.has(j)&&!busy.has(j))take(j)}
+ const pump=()=>{if(!near)return;const t=target();for(const o of [0,1,2,3,4,5,6,7,8,9,10,-1]){if(busy.size>=3)return;const j=t+o*dir;if(files[j]&&!bmp.has(j)&&!busy.has(j))take(j)}
   if(!files[t]&&!busy.size){const b=best();for(let k=1;k<N;k++){const j=files[t-k]?t-k:files[t+k]?t+k:-1;if(j<0)continue;if(b<0||Math.abs(j-t)<Math.abs(b-t))take(j);break}}};
  const get=async i=>{try{const r=await fetch(src(i));if(r.ok){files[i]=await r.blob();pump()}}catch(e){}};
- const load=async()=>{if(loading)return;loading=true;await get(0);if(RM)return;const order=[];for(const a of [0,2,1,3])for(let i=a;i<N;i+=4)if(i)order.push(i);const next=async()=>{while(order.length)await get(order.shift())};for(let k=0;k<6;k++)next()};
- const size=()=>{const d=Math.min(devicePixelRatio||1,2);can.width=Math.round(can.clientWidth*d);can.height=Math.round(can.clientHeight*d);ctx.imageSmoothingQuality='high';paint()};
+ const load=async()=>{if(loading)return;loading=true;await get(0);if(RM)return;const order=Array.from({length:N-1},(_,i)=>i+1);const next=async()=>{while(order.length)await get(order.shift())};for(let k=0;k<6;k++)next()};
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2.5);can.width=Math.round(can.clientWidth*d);can.height=Math.round(can.clientHeight*d);ctx.imageSmoothingQuality='high';paint()};
  function paint(){const t=target();if(t!==prev){dir=t<prev?-1:1;prev=t}const i=best(),im=i<0?null:bmp.get(i),W=can.width,H=can.height;
   ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0b0807';ctx.fillRect(0,0,W,H);
   let dw,dh,dx,dy,cx,rad;const ar=1440/1412;
@@ -86,7 +87,23 @@ let paintScene=()=>{};
   G.killTweensOf(caps);G.to(o,{opacity:0,y:-10,duration:.18,ease:'power2.out',onComplete:()=>{o.classList.remove('on');G.set(o,{clearProps:'all'})}});const c=caps[i];G.set(c,{clearProps:'all'});c.classList.add('on');riseIn(hs[i],.1)};
  if(anim){riseIn(hs[0],.35);
   G.timeline({delay:.15}).to(L,{on:.55,duration:.09}).to(L,{on:.12,duration:.08}).to(L,{on:.8,duration:.1}).to(L,{on:.4,duration:.09}).to(L,{on:1,duration:.9,ease:'power2.out'}).eventCallback('onUpdate',()=>paintScene());
-  ScrollTrigger.create({trigger:'#top',start:'top top',end:'bottom bottom',onUpdate:s=>{const p=s.progress;G.to(L,{f:Math.max(0,Math.min(1,(p-.02)/.9))*(N-6),duration:.45,ease:'power2.out',overwrite:'auto',onUpdate:paintScene});show(p<.14?0:p<.44?1:p<.7?2:3)}});
+  /* one swipe plays the whole scene: every frame is shown in order, the page waits for it, then scrolls on as usual */
+  const END=N-6,FPS=27;let state='idle',seen=false,lock=false,pf=0,stall=0,began=0;
+  const unlock=unhold=()=>{if(!lock)return;lock=false;if(lenis&&!open)lenis.start()};
+  const step=(t,dt)=>{dt=Math.min(dt,50);let n=Math.min(END,pf+dt/1000*FPS);const a=Math.floor(pf);
+   for(let i=a+1;i<=Math.floor(n);i++)if(!bmp.has(i)){stall+=dt;if(stall<700)n=i-.001;break}
+   if(Math.floor(n)>a){stall=0;L.f=Math.floor(n);paint()}else if(!bmp.has(a))pump();pf=n;const p=pf/END;
+   show(p<.34?1:p<.67?2:3);if(p>.86||performance.now()-began>7000)unlock();if(pf>=END){state='done';G.ticker.remove(step)}};
+  const play=hold=>{if(state!=='idle')return;state='play';pf=0;stall=0;began=performance.now();lock=hold;if(hold&&lenis)lenis.stop();G.ticker.add(step)};
+  const reset=()=>{if(state==='idle')return;G.ticker.remove(step);unlock();state='idle';seen=true;L.f=0;show(0)};
+  new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)reset()}).observe($('#top'));
+  const swallow=e=>{if(e.cancelable)e.preventDefault();e.stopPropagation()},top=()=>scrollY<12&&!open;
+  let ty=0,tx=0,fresh=false;
+  addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;fresh=true;if(seen&&state==='play')unlock()},{passive:true});
+  addEventListener('touchmove',e=>{if(open)return;const dy=e.touches[0].clientY-ty;if(fresh&&state==='idle'&&top()&&dy<0&&Math.abs(dy)>=Math.abs(e.touches[0].clientX-tx))play(true);fresh=false;if(lock&&e.cancelable)e.preventDefault()},{passive:false});
+  addEventListener('wheel',e=>{if(open||e.ctrlKey)return;if(state==='idle'&&top()&&e.deltaY>0)play(true);if(lock)swallow(e)},{passive:false,capture:true});
+  addEventListener('keydown',e=>{if(open||document.activeElement!==document.body||!['ArrowDown','PageDown',' '].includes(e.key))return;if(state==='idle'&&top())play(true);if(lock)swallow(e)},true);
+  addEventListener('scroll',()=>{if(state==='idle'&&scrollY>20&&scrollY<innerHeight*.6)play(false)},{passive:true});
   /* the light leans towards the finger */
   const lean=e=>{if(scrollY>$('#top').offsetHeight)return;G.to(L,{px:e.clientX/innerWidth*2-1,py:e.clientY/innerHeight*2-1,duration:.7,ease:'power3.out',overwrite:'auto',onUpdate:paintScene})};
   $('#top').addEventListener(FINE?'pointermove':'pointerdown',lean,{passive:true})}
