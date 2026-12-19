@@ -34,8 +34,10 @@ const edge=()=>$('#hd').classList.toggle('on',scrollY>4);addEventListener('scrol
 (()=>{const v=$('#vid');if(RM)return;let seen=true,left=false,ready=false;
  const touch=['touchend','click','keydown'];
  const go=()=>{if(!ready||document.hidden)return;const p=v.play();if(p)p.then(()=>touch.forEach(t=>removeEventListener(t,go))).catch(()=>touch.forEach(t=>addEventListener(t,go,{passive:true})))};
- const set=u=>{v.src=u;ready=true;if(seen)go()};
- v.muted=true;window.FILMB.then(b=>set(URL.createObjectURL(b))).catch(()=>set(window.FILM));
+ /* starts once the page has finished loading, so nothing competes with the 60 frames a second */
+ const calm=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r)).then(()=>new Promise(r=>setTimeout(r,450)));
+ const start=()=>{ready=true;if(seen)go()};
+ v.muted=true;window.FILMB.then(b=>URL.createObjectURL(b),()=>window.FILM).then(u=>{v.src=u;return calm}).then(start);
  /* leaving never cuts it; coming back to the top plays it again from the start */
  new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.intersectionRatio>=.35;if(!e.isIntersecting)left=true;if(!seen||!ready)return;if(v.ended){if(left){v.currentTime=0;go()}}else if(v.paused)go();left=false},{threshold:[0,.35]}).observe($('#top'));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen&&!v.ended)go()});
