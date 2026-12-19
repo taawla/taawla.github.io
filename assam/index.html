@@ -2,714 +2,386 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>أسام | شاي مختص في مكة (تصميم مقترح)</title>
-<meta name="theme-color" content="#2b2118">
-<link rel="icon" href="img/logo-dark.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<meta name="description" content="تصميم مقترح لموقع أسام: شاي مختص من مصادر مختارة.">
+<meta name="theme-color" content="#0b0807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/logo-light.webp">
 <style>
-:root{--g:#637339;--g2:#4f5d2c;--beige:#e4d9bc;--cream:#fbf7ee;--dark:#2b2118;--brown:#473c32;--gold:#d3a16e;--ink:#201512;--mut:#7a6f63;--line:#e6dccb;--r:18px;--ease:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;overflow-x:hidden}
-h1,h2,h3,h4,.btn,.chip,.nav a,.price{font-family:'Readex Pro',sans-serif}
-img{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* One idea: tea lit from behind. --lit is the colour the tea gives its light; choosing a tea changes the light of the page. */
+@property --lit{syntax:'<color>';inherits:true;initial-value:#ff8a2b}
+@property --core{syntax:'<color>';inherits:true;initial-value:#ffe0b0}
+:root{--lit:#ff8a2b;--core:#ffe0b0;--bg:#0b0807;--sf:#16100d;--ink:#f8efe4;--mut:#b9aa9b;--line:rgba(255,232,205,.12);
+ --out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);--dock:calc(78px + max(10px,env(safe-area-inset-bottom)));transition:--lit .6s,--core .6s}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.8 Alexandria,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html.lenis{height:auto}.lenis.lenis-stopped{overflow:hidden}
+h1,h2,h3{font-weight:700;line-height:1.36;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-.en{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.5px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px 'Readex Pro';color:var(--g);letter-spacing:.3px}
-.eyebrow::before{content:"";width:26px;height:1.5px;background:currentColor}
-h2.t{font-size:clamp(30px,6vw,52px);font-weight:600;line-height:1.2;margin:12px 0 14px;letter-spacing:-.5px}
-.lead{color:var(--mut);font-size:16.5px;max-width:60ch}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--core);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+.sec{position:relative;padding-block:76px}
+.sec>.wrap{position:relative}
+.sec::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(min(95%,900px) 330px at 50% 335px,color-mix(in srgb,var(--lit) 15%,transparent),color-mix(in srgb,var(--lit) 6%,transparent) 48%,transparent)}
+h2{font-size:clamp(31px,8.6vw,56px)}
+.lead{color:var(--mut);font-weight:300;font-size:16.5px;line-height:1.95;margin-top:16px;max-width:62ch}
+[hidden]{display:none!important}
 
-/* announcement */
-.ann{background:var(--g);color:#fff;font:500 13px 'Readex Pro';overflow:hidden;white-space:nowrap;height:38px;display:flex;align-items:center}
-.ann .track{display:inline-flex;gap:60px;padding-inline:30px;animation:mq 28s linear infinite}
-@keyframes mq{to{transform:translateX(50%)}}
+/* ---------- glowing buttons ---------- */
+.gb{--g:var(--lit);--k:var(--core);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:20px;font-weight:700;font-size:17px;color:#1d0d02;
+ background:radial-gradient(120% 130% at 50% 0,var(--k),var(--g) 72%);
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent),0 0 30px color-mix(in srgb,var(--g) 60%,transparent),0 12px 44px -6px color-mix(in srgb,var(--g) 62%,transparent),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -8px 16px -8px rgba(80,20,0,.35);transition:box-shadow .22s var(--out),filter .22s var(--out)}
+.gb.glass{color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--g) 34%,rgba(255,255,255,.06)),color-mix(in srgb,var(--g) 10%,transparent));
+ box-shadow:0 0 0 1.5px color-mix(in srgb,var(--g) 60%,transparent),0 0 22px color-mix(in srgb,var(--g) 30%,transparent),inset 0 1.5px 0 rgba(255,255,255,.32)}
+.gb.down{filter:brightness(1.16);box-shadow:0 0 0 2px var(--k),0 0 58px color-mix(in srgb,var(--g) 90%,transparent),0 0 110px color-mix(in srgb,var(--g) 50%,transparent),inset 0 3px 12px rgba(80,20,0,.3)}
+.gb:disabled{color:var(--mut);background:rgba(255,232,205,.07);box-shadow:inset 0 0 0 1px var(--line);cursor:not-allowed}
+.gb svg{width:20px;height:20px;flex:none}
+.full{width:100%}
+/* light spreading from the exact point that was touched */
+.spark{position:absolute;z-index:-1;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff,rgba(255,255,255,.5) 35%,transparent 70%)}
+.burst{position:fixed;z-index:80;left:0;top:0;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle,color-mix(in srgb,var(--bc,var(--lit)) 60%,transparent),transparent 66%)}
 
-/* header */
-header{position:sticky;top:0;z-index:40;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
-header.solid{background:rgba(251,247,238,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:70px}
-.logo img{height:46px;width:auto}
-.nav{display:none;gap:6px}
-.nav a{position:relative;padding:8px 14px;font-size:15px;font-weight:500;border-radius:99px;transition:background .3s,color .3s}
-.nav a::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:1.5px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-.nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.hd-act{display:flex;gap:8px}
-.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(43,33,24,.06);position:relative;transition:transform .25s var(--ease)}
-.ic:hover{transform:translateY(-2px)}.ic:active{transform:scale(.94)}
-.ic svg{width:20px;height:20px}
-.badge{position:absolute;top:-3px;left:-3px;min-width:20px;height:20px;border-radius:99px;background:var(--g);color:#fff;font:600 11px/20px 'Readex Pro';text-align:center;padding:0 5px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.badge.on{transform:scale(1)}
-@media(min-width:900px){.nav{display:flex}.menu-btn{display:none}}
+/* ---------- header ---------- */
+.hd{position:absolute;inset:0 0 auto;z-index:20}
+.hd .wrap{display:flex;align-items:center;gap:14px;padding-top:max(14px,env(safe-area-inset-top))}
+.hd img{width:62px;height:auto}
+.demo{font-size:11.5px;font-weight:500;color:var(--ink);padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(11,8,7,.5)}
+.nav{display:none}
+.hd .demo{margin-inline-start:auto}
 
-/* mobile menu */
-.mnav{position:fixed;inset:0;z-index:60;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 30px;clip-path:circle(0% at 90% 40px);transition:clip-path .7s var(--ease);visibility:hidden}
-.mnav.open{clip-path:circle(150% at 90% 40px);visibility:visible}
-.mnav a{font:600 34px/1.7 'Readex Pro';opacity:0;transform:translateY(20px);transition:.5s var(--ease)}
-.mnav.open a{opacity:1;transform:none}
-.mnav.open a:nth-child(2){transition-delay:.1s}.mnav.open a:nth-child(3){transition-delay:.15s}.mnav.open a:nth-child(4){transition-delay:.2s}.mnav.open a:nth-child(5){transition-delay:.25s}.mnav.open a:nth-child(6){transition-delay:.3s}
-.mnav .x{position:absolute;top:22px;left:22px;background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+/* ---------- scene ---------- */
+.scene{height:360svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.caps{position:absolute;inset-inline:22px;top:calc(max(14px,env(safe-area-inset-top)) + 62px);height:150px;text-align:center}
+.cap{position:absolute;inset:0;opacity:0;pointer-events:none}
+.cap.on{opacity:1}
+.caps h1,.caps .h{font-size:clamp(27px,7.9vw,36px);font-weight:700;line-height:1.36;text-wrap:balance}
+.s-cta{position:absolute;inset-inline:20px;bottom:calc(var(--dock) + 12px);display:flex;justify-content:center}
+.s-cta .gb{width:min(100%,360px)}
 
-/* hero */
-.hero{position:relative;height:calc(100svh - 108px);min-height:560px;overflow:hidden;color:#fff;margin-top:-70px}
-.hero .bg{position:absolute;inset:-6% 0;background:url(img/hero.webp) center/cover;transform-origin:center}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,10,.35),rgba(20,15,10,.05) 35%,rgba(20,15,10,.7) 85%)}
-.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:90px}
-.hero .mk{width:150px;margin-bottom:18px;filter:drop-shadow(0 6px 20px rgba(0,0,0,.35))}
-.hero .en{font-size:clamp(28px,6vw,54px);line-height:1.1;color:#f3e6c8}
-.hero h1{font-size:clamp(24px,5vw,44px);font-weight:600;line-height:1.35;margin:10px 0 8px;max-width:18ch}
-.hero p{font-size:16px;opacity:.88;max-width:44ch}
-.hero .btn{margin-top:24px}
-.w{display:inline-block}
-.w>span{display:inline-block}
-.tw{display:inline-block}
-.strip{position:absolute;bottom:0;inset-inline:0;z-index:3;background:rgba(99,115,57,.92);backdrop-filter:blur(6px);overflow:hidden;white-space:nowrap;height:52px;display:flex;align-items:center}
-.strip .track{display:inline-flex;gap:46px;padding-inline:23px;font:500 14px 'Readex Pro';animation:mq 22s linear infinite}
-.strip .track span{display:inline-flex;align-items:center;gap:46px}
-.strip .track span::after{content:"✦";color:var(--gold);font-size:11px}
+/* ---------- promo line ---------- */
+.promo{position:relative;z-index:2;overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);background:color-mix(in srgb,var(--lit) 9%,var(--bg))}
+.promo div{display:inline-flex;animation:run 46s linear infinite}
+.promo span{padding:13px 26px;font-size:14px;font-weight:500}
+@keyframes run{to{transform:translateX(50%)}}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;font-weight:500;font-size:15.5px;background:var(--g);color:#fff;position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s}
-.btn::before{content:"";position:absolute;inset:0;background:var(--dark);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
-.btn:hover::before{transform:none}.btn:hover{box-shadow:0 12px 30px rgba(43,33,24,.25)}
-.btn:active{transform:scale(.96)}
-.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(-5px)}
-.btn.light{background:#fff;color:var(--dark)}.btn.light::before{background:var(--g)}.btn.light:hover{color:#fff}
-.btn.ghost{background:transparent;border:1.5px solid currentColor}
-.btn:disabled{opacity:.45;pointer-events:none}
+/* ---------- story ---------- */
+.feats{list-style:none;padding:0;margin-top:30px;display:grid;gap:12px}
+.feat{position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:start;padding:16px;border-radius:24px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.feat i{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#1d0d02;background:radial-gradient(120% 120% at 50% 0,var(--core),var(--lit) 75%);box-shadow:0 0 24px color-mix(in srgb,var(--lit) 50%,transparent),inset 0 2px 0 rgba(255,255,255,.6)}
+.feat svg{width:26px;height:26px}
+.feat b{display:block;font-weight:600;font-size:17px;line-height:1.5}
+.feat small{font-size:14px;color:var(--mut);font-weight:300}
 
-section{position:relative}
+/* ---------- tea light: the picture of every product ---------- */
+.art{position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:24px;aspect-ratio:1;background:radial-gradient(68% 68% at 50% 46%,var(--k),var(--c) 46%,color-mix(in srgb,var(--c) 34%,#0b0807) 78%,color-mix(in srgb,var(--c) 14%,#0b0807));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .5s var(--out)}
 
-/* tea pour scene (real video frames scrubbed by the scroll) */
-.journey{height:100svh;background:#fbfbfb;overflow:hidden}
-.j-stage{position:relative;height:100%}
-#jCan{position:absolute;inset:0;width:100%;height:100%;display:block}
-.j-caps{position:absolute;inset-inline:20px;bottom:104px;height:150px;text-align:center;z-index:3}
-.j-cap{position:absolute;inset:0;opacity:0;visibility:hidden}
-.j-cap .eyebrow{color:var(--dark)}.j-cap .eyebrow::before{display:none}
-.j-cap h3{font-size:clamp(28px,7.4vw,52px);font-weight:600;line-height:1.25;margin-top:6px;color:var(--dark)}
-.j-cap .btn{margin-top:16px}
-.j-bar{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:120px;height:3px;border-radius:9px;background:rgba(43,33,24,.14);overflow:hidden;z-index:3}
-.j-bar i{position:absolute;inset:0;background:var(--dark);transform:scaleX(0);transform-origin:right}
-.j-hint{position:absolute;bottom:48px;width:100%;text-align:center;font:500 13px 'Readex Pro';color:var(--dark);opacity:.7;animation:bob 2s ease-in-out infinite;z-index:3}
-@media(min-width:900px){.j-caps{inset-inline:auto;right:9vw;top:50%;bottom:auto;transform:translateY(-50%);width:min(440px,36vw);height:240px;text-align:right}}
-.journey.static .j-cap:last-child{opacity:1;visibility:visible}.journey.static .j-hint{display:none}
-.pad{padding:96px 0}
+/* ---------- shelf ---------- */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(74vw,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px -20px 0;padding:6px 20px 34px;scroll-padding-inline:20px}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{scroll-snap-align:start}
+.card{--c:var(--lit);--k:var(--core);position:relative;display:flex;flex-direction:column;border-radius:28px;padding:8px 8px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 15%,var(--sf)),var(--sf) 62%);box-shadow:inset 0 0 0 1px var(--line)}
+.card .op{display:block;width:100%;text-align:start;border-radius:24px}
+.card .op::after{content:"";position:absolute;inset:0;border-radius:28px}
+.card h3{font-size:16px;font-weight:600;line-height:1.5;margin:12px 8px 0;min-height:3em}
+.card .ct{display:block;font-size:12.5px;color:color-mix(in srgb,var(--c) 55%,var(--ink));margin:2px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:auto 6px 0;padding-top:10px;min-height:58px}
+.price{font-weight:700;font-size:17px;line-height:1.35;white-space:nowrap}
+.price small{font-weight:300;font-size:12px;color:var(--mut)}
+.price .from{display:block}
+.add{--g:var(--c)!important;position:relative;z-index:2;flex:none;width:48px;min-height:48px;padding:0;border-radius:17px}
+.add .q{font-size:16px;font-weight:800}
+.out .art{filter:saturate(.35) brightness(.5)}
+.oos{position:absolute;top:18px;inset-inline-start:18px;z-index:1;font-size:12px;font-weight:600;padding:3px 11px;border-radius:99px;background:rgba(11,8,7,.82);color:var(--ink)}
 
-/* story */
-.story{display:grid;gap:44px;align-items:center}
-.story .ph{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-width:480px;width:100%;margin-inline:auto}
-.story .ph img{width:100%;height:107%;object-fit:cover}
-.story .calli{height:38px;width:auto;margin:6px 0 4px;opacity:.85}
-.feats{display:grid;gap:12px;margin-top:28px}
-.feat{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-.feat:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(43,33,24,.08);border-color:transparent}
-.feat i{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#eef0e3;color:var(--g);transition:transform .5s var(--ease),background .3s,color .3s}
-.feat:hover i{transform:rotate(-8deg) scale(1.08);background:var(--g);color:#fff}
-.feat i svg{width:24px;height:24px}
-.feat b{display:block;font:600 16px 'Readex Pro'}.feat small{color:var(--mut);font-size:14px}
-@media(min-width:900px){.story{grid-template-columns:1fr 1.05fr}}
+/* ---------- shop ---------- */
+.search{display:flex;align-items:center;gap:10px;margin-top:22px;padding:0 18px;border-radius:20px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.search:focus-within{box-shadow:inset 0 0 0 1.5px var(--lit),0 0 26px color-mix(in srgb,var(--lit) 35%,transparent)}
+.search svg{width:20px;flex:none;color:var(--mut)}
+.search input{flex:1;background:none;border:0;outline:0;min-height:56px;font-size:16px}
+input::placeholder{color:#a39485;opacity:1}
+.moods{position:sticky;top:0;z-index:12;margin:8px -20px 8px;padding-block:10px;background:linear-gradient(var(--bg) 78%,transparent)}
+.mrow{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 20px 16px}
+.mrow::-webkit-scrollbar{display:none}
+.mood{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:9px;min-height:50px;padding:0 18px;border-radius:17px;font-weight:600;font-size:15px;color:var(--ink);background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);transition:color .2s,background .2s}
+.mood i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);transition:background .2s}
+.mood.on{color:#1d0d02;background:none;box-shadow:none}
+.mood.on i{background:#1d0d02;box-shadow:none}
+.lamp{position:absolute;left:0;top:10px;height:50px;width:0;border-radius:17px;pointer-events:none;background:radial-gradient(120% 130% at 50% 0,var(--core),var(--lit) 72%);box-shadow:0 0 28px color-mix(in srgb,var(--lit) 65%,transparent),inset 0 2px 0 rgba(255,255,255,.65)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.empty{text-align:center;color:var(--mut);padding:50px 0}
 
-/* collection (dark) */
-.coll{background:var(--dark);color:#f3ece2;overflow:hidden}
-.coll .eyebrow{color:var(--gold)}
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
-.cat{position:relative;text-align:center;padding:14px 10px 18px;border-radius:24px;transition:background .4s}
-.cat .ring{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;margin:0 auto 14px;width:min(100%,220px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.35);transition:transform .6s var(--ease),box-shadow .5s}
-.cat .ring img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform .9s var(--ease)}
-.cat .ring::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .4s}
-.cat:hover .ring{transform:translateY(-8px);box-shadow:0 0 0 2px var(--gold),0 30px 50px rgba(0,0,0,.45)}
-.cat:hover .ring img{transform:scale(1.22)}
-.cat:hover .ring::after{opacity:1}
-.cat b{font:500 17px 'Readex Pro'}
-.cat .n{display:block;font-size:12.5px;color:#a8998a}
-@media(min-width:800px){.cats{grid-template-columns:repeat(4,1fr)}}
+/* ---------- featured ---------- */
+.ftd{--c:#79c63c;--k:#eaffbe;--lit:#79c63c;--core:#eaffbe}
+.ftd .art{aspect-ratio:1.12;border-radius:32px}
+.ftd h2{margin-top:4px;font-size:clamp(27px,7.4vw,44px)}
+.tagl{display:inline-block;margin-top:20px;font-weight:600;font-size:14px;color:var(--core)}
+.deal{margin-top:10px;font-size:14.5px;color:var(--core)}
+.big-p{font-size:34px;font-weight:800;margin-top:8px}
+.big-p small{font-size:16px;font-weight:300;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.opt{flex:1 1 110px;min-height:56px;border-radius:18px;font-weight:600;background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,box-shadow .2s,color .2s}
+.opt small{display:block;font-weight:300;font-size:12.5px;line-height:1.2;color:var(--mut)}
+.opt.on{background:color-mix(in srgb,var(--lit) 24%,var(--sf));box-shadow:inset 0 0 0 2px var(--lit),0 0 24px color-mix(in srgb,var(--lit) 42%,transparent)}
+.opt:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.buy{display:flex;gap:10px;margin-top:16px}
+.buy .gb{flex:1}
+.qty{flex:none;display:flex;align-items:center;border-radius:20px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line)}
+.qty button{width:46px;height:56px;font-size:22px;font-weight:500;line-height:1}
+.qty span{min-width:26px;text-align:center;font-weight:700;display:inline-block}
+.notes{margin-top:24px;display:grid;gap:12px;color:var(--mut);font-weight:300}
 
-/* product cards */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(min-width:800px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-@media(min-width:1100px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
-.card{position:relative;background:#fff;border-radius:22px;overflow:hidden;text-align:start;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(43,33,24,.12);border-color:transparent}
-.card .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:#fff}
-.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),opacity .6s}
-.card .im img+img{opacity:0}
-.card:hover .im img:first-child{transform:scale(1.06)}
-.card:hover .im img+img{opacity:1;transform:scale(1.03)}
-.card .bd{padding:14px 14px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
-.card .ct{font-size:12px;color:var(--mut)}
-.card h3{font-size:15.5px;font-weight:600;line-height:1.45}
-.card .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
-.price{font-weight:600;font-size:16px;color:var(--g)}.price small{font-size:12px;font-weight:400;color:var(--mut)}
-.add{width:40px;height:40px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
-.add svg{width:18px;height:18px;transition:transform .4s var(--ease)}
-.card:hover .add{background:var(--g)}.card:hover .add svg{transform:rotate(90deg)}
-.add:active{transform:scale(.88)}
-.oos{position:absolute;top:12px;right:12px;z-index:2;background:rgba(43,33,24,.85);color:#fff;font:500 11.5px 'Readex Pro';padding:4px 10px;border-radius:99px}
-.card.out .im img{filter:grayscale(.6);opacity:.75}
+/* ---------- origins ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px}
+.stats b{display:block;font-size:clamp(34px,10vw,60px);font-weight:800;line-height:1.2;color:var(--core);text-shadow:0 0 34px color-mix(in srgb,var(--lit) 80%,transparent)}
+.stats small{font-size:13.5px;color:var(--mut)}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:40px;padding:6px;border-radius:24px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line)}
+.sw button{position:relative;z-index:1;min-height:54px;font-weight:700;font-size:18px;color:var(--mut);transition:color .2s}
+.sw button.on{color:#1d0d02}
+.sw .lamp{top:6px;height:54px;left:6px;width:calc(50% - 6px);border-radius:19px}
+.org{padding-top:30px}
+.org h3{font-size:clamp(23px,6.4vw,36px)}
+.org p{margin-top:16px;color:var(--mut);font-weight:300;line-height:1.95}
 
-/* featured */
-.featured{background:#fff}
-.fbox{display:grid;gap:34px;align-items:center}
-.fimg{position:relative;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:1}
-.fimg img{width:100%;height:100%;object-fit:cover}
-.fimg .tag{position:absolute;top:18px;right:18px;background:var(--gold);color:var(--dark);font:600 13px 'Readex Pro';padding:6px 14px;border-radius:99px;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.fbox h3{font-size:clamp(26px,4vw,38px);font-weight:600;line-height:1.3}
-.fbox .price{font-size:24px;margin:6px 0 16px}
-.deal{display:inline-flex;gap:10px;align-items:center;background:#f3f0e4;border-radius:12px;padding:8px 14px;font-size:13.5px;color:var(--brown);margin-bottom:18px}
-.deal b{font-family:'Readex Pro';color:var(--g)}
-.opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
-.opt{height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);font:500 14.5px 'Readex Pro';background:#fff;transition:.25s var(--ease)}
-.opt:hover{border-color:var(--g)}
-.opt.on{background:var(--g);color:#fff;border-color:var(--g)}
-.opt[disabled]{opacity:.45;text-decoration:line-through;cursor:not-allowed}
-.buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.qty{display:flex;align-items:center;height:52px;border:1.5px solid var(--line);border-radius:99px;padding:0 6px}
-.qty button{width:40px;height:40px;border-radius:50%;font-size:20px;transition:background .2s}
-.qty button:hover{background:#f1ecdf}.qty button:active{transform:scale(.9)}
-.qty span{min-width:30px;text-align:center;font:600 16px 'Readex Pro'}
-.fdesc p{color:#4a4038;margin-top:12px;font-size:15.5px}
-@media(min-width:900px){.fbox{grid-template-columns:1fr 1fr;gap:60px}}
+/* ---------- contact ---------- */
+.info{list-style:none;padding:0;margin-top:28px;display:grid;gap:20px}
+.info b{display:block;color:var(--core);font-weight:600;font-size:15px}
+.info span{color:var(--ink);font-weight:300}
+form{display:grid;gap:14px;margin-top:34px}
+form label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
+form input,form textarea{width:100%;background:var(--sf);border:0;outline:0;border-radius:18px;padding:0 18px;min-height:56px;font-size:16px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+form textarea{padding-block:14px;min-height:130px;resize:vertical;display:block}
+form input:focus,form textarea:focus{box-shadow:inset 0 0 0 1.5px var(--lit),0 0 26px color-mix(in srgb,var(--lit) 35%,transparent)}
+footer{border-top:1px solid var(--line);padding:44px 0 calc(var(--dock) + 30px);color:var(--mut);font-weight:300;font-size:14.5px}
+footer img{width:92px;height:auto}
+footer p{margin-top:12px;max-width:44ch}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px;color:var(--ink);font-weight:500}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
 
-/* stats */
-.more{background:var(--beige);overflow:hidden}
-.mgrid{display:grid;gap:36px;align-items:center}
-.map{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(43,33,24,.18)}
-.map img{width:100%;transition:transform 1.2s var(--ease)}.map:hover img{transform:scale(1.04)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
-.stat{background:rgba(255,255,255,.6);border-radius:20px;padding:18px 10px;text-align:center;transition:transform .35s var(--ease),background .3s}
-.stat:hover{transform:translateY(-4px);background:#fff}
-.stat b{display:block;font:600 clamp(30px,6vw,44px)/1.1 'Readex Pro';color:var(--g)}
-.stat small{font-size:13px;color:var(--brown)}
-@media(min-width:900px){.mgrid{grid-template-columns:1fr 1fr;gap:60px}}
+/* ---------- dock ---------- */
+.dock{position:fixed;z-index:30;inset-inline:14px;bottom:max(10px,env(safe-area-inset-bottom));max-width:430px;margin:0 auto;height:68px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px;border-radius:26px;background:rgba(24,17,13,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,232,205,.16),0 16px 40px rgba(0,0,0,.55)}
+.dock a,.dock button{position:relative;z-index:1;height:56px;display:grid;place-items:center;align-content:center;gap:2px;font-size:11.5px;font-weight:500;line-height:1.3;color:var(--mut);transition:color .2s}
+.dock svg{width:23px;height:23px}
+.dock .on{color:#1d0d02;font-weight:700}
+.dock .lamp{top:6px;height:56px;border-radius:20px}
+.bdg{position:absolute;top:2px;inset-inline-end:calc(50% - 24px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#1d0d02;background:var(--core);box-shadow:0 0 14px var(--lit)}
 
-/* origins */
-.origin{display:grid;gap:30px;align-items:center;padding:60px 0}
-.origin .ph{border-radius:28px;overflow:hidden;aspect-ratio:16/9;position:relative}
-.origin .ph img{width:100%;height:107%;object-fit:cover;position:absolute;top:-3.5%}
-.origin .big{font:700 clamp(50px,11vw,110px)/1 'Readex Pro';color:transparent;-webkit-text-stroke:1.2px rgba(99,115,57,.55);letter-spacing:6px}
-.origin h3{font-size:clamp(24px,4.4vw,38px);font-weight:600;line-height:1.35;margin:8px 0 14px}
-.origin h3 em{font-style:normal;color:var(--g)}
-.origin p{color:#4a4038;font-size:15.5px;margin-top:12px}
-@media(min-width:900px){.origin{grid-template-columns:1fr 1fr;gap:64px}.origin.rev .ph{order:2}}
+/* ---------- sheets ---------- */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(5,3,2,.72);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.ov.on{opacity:1;visibility:visible;transition:opacity .3s}
+.sheet{--c:var(--lit);--k:var(--core);position:fixed;z-index:41;inset-inline:0;bottom:0;max-width:560px;margin:0 auto;max-height:92dvh;display:flex;flex-direction:column;border-radius:34px 34px 0 0;background:radial-gradient(100% 340px at 50% 0,color-mix(in srgb,var(--c) 34%,var(--sf)),var(--sf));box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--c) 70%,transparent),0 -20px 80px -10px color-mix(in srgb,var(--c) 40%,transparent);transform:translateY(105%);visibility:hidden;transition:transform .42s var(--drawer),visibility 0s .42s}
+.sheet.on{transform:none;visibility:visible;transition:transform .5s var(--drawer)}
+.sheet.drag,.ov.drag{transition:none!important}
+.sheet::before{content:"";position:relative;z-index:1;pointer-events:none;flex:none;width:46px;height:5px;border-radius:9px;margin:12px auto 4px;background:rgba(255,255,255,.32)}
+.sb{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin-top:-21px;padding:29px 20px 0}
+.sb::-webkit-scrollbar{display:none}
+.x{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.36);box-shadow:inset 0 0 0 1px var(--line)}
+.x svg{width:20px}
+#pArt{width:min(54vw,220px);margin:10px auto 0;border-radius:30px;box-shadow:0 0 70px color-mix(in srgb,var(--c) 60%,transparent)}
+#psheet h2{font-size:25px;text-align:center;margin-top:20px}
+#psheet .ct,#psheet .big-p{text-align:center;display:block}
+#psheet.no .qty{display:none}
+#psheet .ct{font-size:14px;color:var(--k)}
+.pd{margin-top:20px;display:grid;gap:10px;color:var(--mut);font-weight:300}
+.foot{position:sticky;bottom:0;margin-inline:-20px;padding:16px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sf) 26%)}
+.foot .buy{margin:0}
+.line{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .art{border-radius:18px}
+.line b{display:block;font-weight:600;font-size:15px;line-height:1.45}
+.line small{color:var(--mut);font-size:13px}
+.line .qty button{width:44px;height:46px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px;font-weight:700;font-size:24px}
+.tot span:first-child{font-weight:300;font-size:16px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);font-weight:300;padding-bottom:12px}
+.toast{position:fixed;z-index:70;top:max(16px,env(safe-area-inset-top));left:50%;max-width:calc(100vw - 32px);padding:12px 22px;border-radius:18px;font-weight:600;font-size:15px;color:#1d0d02;background:radial-gradient(120% 130% at 50% 0,var(--core),var(--lit) 72%);box-shadow:0 0 44px color-mix(in srgb,var(--lit) 65%,transparent);opacity:0;transform:translate(-50%,-160%);transition:transform .4s var(--out),opacity .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ghost{position:fixed;z-index:60;left:0;top:0;pointer-events:none;transform-origin:0 0}
 
-/* shop */
-.shop{background:#f4efe3}
-.toolbar{display:flex;flex-direction:column;gap:14px;margin:30px 0 26px}
-.search{position:relative}
-.search input{width:100%;height:52px;border-radius:99px;border:1.5px solid var(--line);background:#fff;padding:0 50px 0 20px;font:inherit;font-size:15.5px;outline:none;transition:border-color .3s,box-shadow .3s}
-.search input:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(99,115,57,.15)}
-.search svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mut)}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-20px;padding-inline:20px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;height:42px;padding:0 18px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:500;font-size:14px;transition:.3s var(--ease)}
-.chip:hover{border-color:var(--g);color:var(--g)}
-.chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
-.empty{display:none;text-align:center;color:var(--mut);padding:40px 0}
+/* ---------- letters rise from below (Arabic stays joined) ---------- */
+.wd{display:inline-block;white-space:nowrap;clip-path:inset(-.6em -.4em -.34em -.4em)}
+.lt{display:inline-block;will-change:transform}
+.pre{visibility:hidden}
 
-/* contact */
-.contact{background:var(--dark);color:#efe7dc}
-.cgrid{display:grid;gap:34px}
-.info{display:grid;gap:12px}
-.info div{display:flex;gap:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);transition:background .3s,transform .35s var(--ease)}
-.info div:hover{background:rgba(255,255,255,.09);transform:translateX(-4px)}
-.info i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(211,161,110,.15);color:var(--gold);display:grid;place-items:center}
-.info i svg{width:21px;height:21px}
-.info b{display:block;font:500 15px 'Readex Pro';color:#fff}.info span{font-size:14px;color:#bcae9f}
-form.cf{display:grid;gap:12px;background:rgba(255,255,255,.04);padding:22px;border-radius:24px;border:1px solid rgba(255,255,255,.08)}
-.fl{position:relative}
-.fl input,.fl textarea{width:100%;background:transparent;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;font:inherit;padding:22px 16px 8px;outline:none;transition:border-color .3s}
-.fl textarea{min-height:120px;resize:vertical}
-.fl label{position:absolute;right:16px;top:15px;color:#a99a8b;font-size:15px;pointer-events:none;transition:.25s var(--ease)}
-.fl input:focus,.fl textarea:focus{border-color:var(--gold)}
-.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:5px;font-size:11.5px;color:var(--gold)}
-@media(min-width:900px){.cgrid{grid-template-columns:1fr 1.1fr;gap:60px}}
-
-footer{background:#1e1712;color:#b9ab9c;padding:60px 0 120px;font-size:14.5px}
-.fgrid{display:grid;gap:30px}
-footer img{height:60px;width:auto;margin-bottom:12px}
-footer h4{color:#fff;font-size:16px;font-weight:500;margin-bottom:10px}
-footer a{display:block;padding:3px 0;transition:color .25s,transform .3s var(--ease)}footer a:hover{color:var(--gold);transform:translateX(-4px)}
-.soc{display:flex;gap:8px;margin-top:14px}
-.soc a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0}
-.soc a:hover{background:var(--gold);color:var(--dark);transform:translateY(-3px)}
-.soc svg{width:19px;height:19px}
-.copy{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:20px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
-@media(min-width:900px){.fgrid{grid-template-columns:1.4fr 1fr 1fr 1.3fr}}
-
-/* cart bar + sheets */
-.cbar{position:fixed;z-index:45;bottom:max(14px,env(safe-area-inset-bottom));inset-inline:14px;max-width:520px;margin-inline:auto;height:64px;border-radius:20px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 18px;box-shadow:0 20px 40px rgba(0,0,0,.3);visibility:hidden}
-.cbar .l{display:flex;align-items:center;gap:12px;font:500 15px 'Readex Pro'}
-.cbar .cnt{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;font-weight:600}
-.cbar .btn{height:46px;padding:0 18px;background:var(--gold);color:var(--dark)}
-.ov{position:fixed;inset:0;z-index:70;background:rgba(20,14,10,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.35s}
-.ov.on{opacity:1;visibility:visible}
-.sheet{position:fixed;z-index:80;bottom:0;inset-inline:0;max-width:560px;margin-inline:auto;max-height:92svh;background:var(--cream);border-radius:28px 28px 0 0;overflow:auto;visibility:hidden;overscroll-behavior:contain}
-.sheet .grab{width:44px;height:5px;border-radius:9px;background:#d8cdb9;margin:10px auto 0}
-.sheet .cl{position:sticky;top:10px;float:left;margin:10px 14px 0 0;z-index:3}
-.pgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:10px}
-.pgal::-webkit-scrollbar{display:none}
-.pgal img{flex:none;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;background:#fff}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.dots i{width:7px;height:7px;border-radius:9px;background:#d8cdb9;transition:.3s}.dots i.on{width:20px;background:var(--g)}
-.sb{padding:16px 22px 28px}
-.sb h3{font-size:24px;font-weight:600;line-height:1.35}
-.sb .lbl{font:500 14px 'Readex Pro';color:var(--mut);margin-top:16px}
-.sb .desc{color:#4a4038;font-size:15px;margin:14px 0 4px}
-.sb .buy{position:sticky;bottom:0;background:var(--cream);padding-top:14px;margin-top:10px}
-.sb .buy .btn{flex:1;justify-content:center}
-.cl-list{display:grid;gap:10px;margin:14px 0}
-.cline{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;border:1px solid var(--line)}
-.cline img{width:64px;height:64px;border-radius:12px;object-fit:cover}
-.cline .tx{flex:1;min-width:0}.cline b{font:600 14.5px 'Readex Pro';display:block}.cline small{color:var(--mut);font-size:12.5px}
-.cline .qty{height:40px}.cline .qty button{width:32px;height:32px;font-size:17px}
-.tot{display:flex;justify-content:space-between;font:600 18px 'Readex Pro';padding:14px 2px;border-top:1px dashed #d8cdb9;margin-top:6px}
-.note{font-size:13px;color:var(--mut);background:#f1ecdf;border-radius:12px;padding:10px 14px}
-.toast{position:fixed;z-index:90;top:16px;left:50%;background:var(--dark);color:#fff;padding:12px 20px;border-radius:99px;font:500 14px 'Readex Pro';box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;visibility:hidden;white-space:nowrap}
-.toast i{width:22px;height:22px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;font-size:13px}
-.demo{position:fixed;z-index:44;bottom:max(14px,env(safe-area-inset-bottom));left:14px;background:rgba(43,33,24,.82);color:#e9dcc6;font:500 11px 'Readex Pro';padding:6px 12px;border-radius:99px;backdrop-filter:blur(6px);pointer-events:none;transition:opacity .3s}
-body.has-cart .demo{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 72px)}
-.fly{position:fixed;z-index:95;width:70px;height:70px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.rv{}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(hover:hover) and (pointer:fine){
+ .gb:hover{filter:brightness(1.08);box-shadow:0 0 0 1.5px var(--k),0 0 46px color-mix(in srgb,var(--g) 78%,transparent),0 14px 60px -6px color-mix(in srgb,var(--g) 70%,transparent),inset 0 2px 0 rgba(255,255,255,.65)}
+ .card:hover .art img{transform:scale(1.06)}
+ .mood:not(.on):hover{background:color-mix(in srgb,var(--c) 22%,var(--sf))}
+ .nav a:hover,footer a:hover{color:var(--core)}
+}
+@media(max-width:350px){.price{font-size:15px}.add{width:44px;min-height:44px}.card .ft{margin-inline:2px;gap:4px}.dock a,.dock button{font-size:11px}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.feats{grid-template-columns:repeat(3,1fr)}.feat{flex-direction:column;align-items:flex-start;padding:22px}}
+@media(min-width:960px){
+ :root{--dock:0px}
+ .wrap{padding-inline:32px}
+ .sec{padding-block:120px}
+ .dock{display:none}
+ .hd img{width:78px}
+ .nav{display:flex;align-items:center;gap:30px;margin-inline-start:auto;font-weight:500}
+ .nav a{min-height:44px;display:inline-flex;align-items:center;transition:color .2s}
+ .nav .gb{min-height:48px;padding:0 20px;border-radius:17px;font-size:15px}
+ .nav .gb .bdg{position:static}
+ .hd .demo{margin:0}
+ .caps{inset-inline:auto max(32px,calc(50vw - 558px));inset-inline-start:max(32px,calc(50vw - 558px));inset-inline-end:auto;width:min(41vw,540px);top:27%;height:270px;text-align:start}
+ .caps h1,.caps .h{font-size:clamp(38px,3.9vw,58px)}
+ .s-cta{inset-inline-start:max(32px,calc(50vw - 558px));inset-inline-end:auto;bottom:17%}
+ .s-cta .gb{width:auto;min-height:64px;padding:0 38px}
+ .rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);margin-inline:0;padding-inline:0;gap:20px;overflow:visible}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .moods{margin-inline:0}.mrow{padding-inline:0}
+ .search{max-width:460px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+ .two.top{align-items:start}
+ .ftd h2{margin-top:6px}.ftd .art{aspect-ratio:1}
+ form{margin-top:0}
+ .org .two{align-items:start}.org .two p{margin-top:16px}
+ .sheet{bottom:auto;top:50%;border-radius:34px;max-height:88vh;transform:translateY(-46%) scale(.97);opacity:0;transition:transform .25s var(--out),opacity .2s,visibility 0s .25s}
+ .sheet.on{transform:translateY(-50%);opacity:1;transition:transform .35s var(--out),opacity .25s}
+ .sheet::before{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.scene{height:100svh}}
 </style>
 </head>
 <body>
-<!-- تصميم مقترح (نموذج عرض) لتحسين واجهة موقع أسام: المحتوى والأسعار منقولة كما هي من الموقع الرسمي -->
-<div class="ann" aria-label="إعلان"><div class="track" id="annT"></div></div>
-
-<header id="hdr"><div class="wrap hd">
-  <a class="logo" href="#top" aria-label="أسام"><img src="img/logo-dark.webp" alt="أسام" width="46" height="46"></a>
-  <nav class="nav"><a href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#world">عالم الشاي</a><a href="#shop">المتجر</a><a href="#contact">تواصل معنا</a></nav>
-  <div class="hd-act">
-    <button class="ic" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="badge">0</span></button>
-    <button class="ic menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg></button>
-  </div>
+<!-- تصميم مقترح (نموذج عرض): أسماء المنتجات وأسعارها ونصوصها منقولة كما هي من موقع أسام الرسمي -->
+<header class="hd"><div class="wrap">
+ <a href="#top" aria-label="أسام، الرئيسية"><img src="img/logo-light.webp" alt="أسام" width="62" height="43"></a>
+ <nav class="nav" aria-label="القائمة"><a href="#shop">المتجر</a><a href="#about">من نحن</a><a href="#world">عالم الشاي</a><a href="#contact">تواصل معنا</a><button class="gb glass press" type="button" data-cart>السلة <span class="bdg" data-n hidden>0</span></button></nav>
+ <span class="demo">تصميم مقترح</span>
 </div></header>
 
-<div class="mnav" id="mnav" aria-hidden="true">
-  <button class="ic x" id="menuX" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <a href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#world">عالم الشاي</a><a href="#shop">المتجر</a><a href="#contact">تواصل معنا</a>
-</div>
-
-<main id="top">
-<section class="hero">
-  <div class="bg" id="heroBg"></div>
-  <div class="wrap in">
-    <img class="mk h-in" src="img/logo-light.webp" alt="" width="150" height="103">
-    <div class="en h-in">Discover The World Of Assam</div>
-    <h1 class="split">من مصادر مختارة ومنتجين يتقنون صناعة الشاي</h1>
-    <p class="h-in">نقدّم لك كوبًا متوازنًا في نكهته، واضحًا في طابعه، ومختلفًا في تجربته</p>
-    <div class="h-in"><a class="btn light" href="#world">اكتشف عالم الشاي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+<main>
+<section class="scene" id="top" aria-label="كوب شاي أسام">
+ <div class="stage">
+  <canvas id="can" aria-hidden="true"></canvas>
+  <div class="caps">
+   <div class="cap on"><h1>من مصادر مختارة ومنتجين يتقنون صناعة الشاي</h1></div>
+   <div class="cap"><p class="h">نقدّم لك كوبًا متوازنًا في نكهته</p></div>
+   <div class="cap"><p class="h">واضحًا في طابعه</p></div>
+   <div class="cap"><p class="h">ومختلفًا في تجربته</p></div>
   </div>
-  <div class="strip"><div class="track" id="stripT"></div></div>
+  <div class="s-cta"><a class="gb press" href="#shop">اكتشف عالم الشاي</a></div>
+ </div>
 </section>
 
-<section class="journey" id="journey" aria-label="كوب شاي أسام">
-  <div class="j-stage">
-    <canvas id="jCan" aria-hidden="true"></canvas>
-    <div class="j-caps">
-      <div class="j-cap"><span class="eyebrow">نسمات الشاي الفريد</span><h3>نقدّم لك كوبًا متوازنًا في نكهته</h3></div>
-      <div class="j-cap"><h3>واضحًا في طابعه</h3></div>
-      <div class="j-cap"><h3>ومختلفًا في تجربته</h3><a class="btn" href="#shop">اكتشف المنتجات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
-    </div>
-    <div class="j-bar" aria-hidden="true"><i id="jBar"></i></div>
-    <div class="j-hint" id="jHint" aria-hidden="true">انزل ↓</div>
-  </div>
-</section>
+<div class="promo" role="note" aria-label="عرض الإطلاق"><div id="promo"></div></div>
 
-<section class="pad" id="about"><div class="wrap story">
-  <div class="ph rv-img"><img src="img/story.webp" alt="أسام – رحلة الشاي الفريد" loading="lazy"></div>
-  <div>
-    <img class="calli" src="img/calli.webp" alt="نسمات الشاي الفريد">
-    <h2 class="t split">حيث يتحوّل<br><span style="color:var(--g)">الشاي الى تجربة فنية</span></h2>
-    <p class="lead">في أسام، ننتقي الشاي المختص بعناية من مزارع عالمية ومنتجين متخصصين في صناعة الشاي. كل فنجان يحمل نسمات الشاي الفريد، ورحلة مختلفة من النكهة والجودة، تبدأ من اختيار الورقة ووقت القطف، وتكتمل في مراحل المعالجة التي تمنح كل نوع طابعه الخاص.</p>
-    <div class="feats">
-      <div class="feat rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg></i><div><b>شاي مختص فاخر</b><small>أفضل أنواع الشاي من مزارع أسام</small></div></div>
-      <div class="feat rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.3 2 4.8 5"/></svg></i><div><b>خبرة حقيقية</b><small>فريق متخصص بعالم الشاي</small></div></div>
-      <div class="feat rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></i><div><b>أجواء ساحرة</b><small>تصميم فاخر في مكة المكرمة</small></div></div>
-    </div>
-  </div>
+<section class="sec" id="about"><div class="wrap">
+ <div class="two"><h2 data-rise>حيث يتحوّل الشاي الى تجربة فنية</h2>
+ <p class="lead">في أسام، ننتقي الشاي المختص بعناية من مزارع عالمية ومنتجين متخصصين في صناعة الشاي. كل فنجان يحمل نسمات الشاي الفريد، ورحلة مختلفة من النكهة والجودة، تبدأ من اختيار الورقة ووقت القطف، وتكتمل في مراحل المعالجة التي تمنح كل نوع طابعه الخاص.</p></div>
+ <ul class="feats">
+  <li class="feat press"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19c3-5 6-8 10-10"/></svg></i><div><b>شاي مختص فاخر</b><small>أفضل أنواع الشاي من مزارع أسام</small></div></li>
+  <li class="feat press"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><div><b>خبرة حقيقية</b><small>فريق متخصص بعالم الشاي</small></div></li>
+  <li class="feat press"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></i><div><b>أجواء ساحرة</b><small>تصميم فاخر في مكة المكرمة</small></div></li>
+ </ul>
 </div></section>
 
-<section class="coll pad" id="world"><div class="wrap">
-  <span class="eyebrow">من مزارع العالم</span>
-  <h2 class="t split">تشكيلة أسام</h2>
-  <div class="cats">
-    <button class="cat rv" data-cat="الشاي الأسود"><div class="ring"><img src="img/cat-black.webp" alt="" loading="lazy"></div><b>الشاي الأسود</b><span class="n"></span></button>
-    <button class="cat rv" data-cat="الشاي الأخضر"><div class="ring"><img src="img/cat-green.webp" alt="" loading="lazy"></div><b>الشاي الأخضر</b><span class="n"></span></button>
-    <button class="cat rv" data-cat="شاي الأولونغ"><div class="ring"><img src="img/cat-oolong.webp" alt="" loading="lazy"></div><b>شاي الأولونغ</b><span class="n"></span></button>
-    <button class="cat rv" data-cat="الشاي المنكه"><div class="ring"><img src="img/cat-flav.webp" alt="" loading="lazy"></div><b>الشاي المنكه</b><span class="n"></span></button>
-  </div>
-  <div style="text-align:center;margin-top:34px"><a class="btn light" href="#shop">اكتشف المنتجات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+<section class="sec"><div class="wrap">
+ <h2 data-rise>المجموعة الفاخرة</h2>
+ <p class="lead">في أسام، ننصح بتذوّق الشاي المختص دون سكر في البداية، لأن السكر قد يخفي الفروقات الدقيقة بين الأنواع. جرّبه كما هو أولًا، ثم اختر ما يناسب ذائقتك.</p>
+ <div class="rail" id="lux"></div>
 </div></section>
 
-<section class="pad"><div class="wrap">
-  <span class="eyebrow">مختارات</span>
-  <h2 class="t split">المجموعة الفاخرة</h2>
-  <p class="lead">في أسام، ننصح بتذوّق الشاي المختص دون سكر في البداية، لأن السكر قد يخفي الفروقات الدقيقة بين الأنواع. جرّبه كما هو أولًا، ثم اختر ما يناسب ذائقتك.</p>
-  <div class="grid" id="lux" style="margin-top:34px"></div>
+<section class="sec" id="shop"><div class="wrap">
+ <h2 data-rise>تشكيلة أسام</h2>
+ <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><input id="q" type="search" placeholder="ابحث عن نوع شاي…" aria-label="ابحث عن نوع شاي" autocomplete="off"></label>
+ <div class="moods"><div class="mrow" id="moods"></div></div>
+ <div class="grid" id="all"></div>
+ <p class="empty" id="empty" hidden>ما لقينا منتج بهذا الاسم</p>
 </div></section>
 
-<section class="featured pad"><div class="wrap fbox" id="feat">
-  <div class="fimg rv-img"><img src="img/p2201-0.webp" alt="جيوكورو الياباني العضوي" loading="lazy"><span class="tag">اختيارنا لك</span></div>
-  <div>
-    <span class="eyebrow">المنتج المتميز</span>
-    <h3 style="margin-top:10px">جيوكورو الياباني العضوي</h3>
-    <div class="price" id="fPrice">99.00 <small>ر.س</small></div>
-    <div class="deal"><b>sale!</b> خصم 10% على الكمية من 1 إلى 10000</div>
-    <div class="lbl" style="font:500 14px 'Readex Pro';color:var(--mut)">الوزن</div>
-    <div class="opts" id="fOpts"></div>
-    <div class="buy"><div class="qty"><button data-fq="1" aria-label="زيادة">+</button><span id="fQ">1</span><button data-fq="-1" aria-label="إنقاص">−</button></div><button class="btn" id="fAdd">إضافة إلى السلة</button></div>
-    <div class="fdesc">
-      <p>شاي ظل ياباني عضوي نادر، تُغطّى أوراقه قبل الحصاد لزيادة تركيز مركباته الطبيعية، مما يمنحه طابعًا ناعمًا وعمقًا واضحًا في الكوب.</p>
-      <p>يتميّز الجيوكورو بنكهة هادئة ومتوازنة، مع حضور نباتي راقٍ، ولمسة أومامي ناعمة تظهر عند التحضير بدرجة حرارة منخفضة نسبيًا.</p>
-      <p>هذا ليس مجرد شاي أخضر ياباني، بل تجربة هادئة تليق بعشّاق الشاي الأخضر الفاخر والمتدرّج في نكهته.</p>
-    </div>
+<section class="sec ftd" id="feat"><div class="wrap two">
+ <div class="art"><img src="tea/f068.webp" alt="" loading="lazy" style="object-position:46% 0"></div>
+ <div>
+  <span class="tagl">المنتج المتميز</span>
+  <h2 data-rise>جيوكورو الياباني العضوي</h2>
+  <div class="big-p" id="fP"></div>
+  <p class="deal">خصم 10% على الكمية من 1 إلى 10000</p>
+  <div class="opts" id="fO"></div>
+  <div class="buy"><div class="qty"><button class="press" type="button" data-fq="1" aria-label="زيادة">+</button><span id="fQ">1</span><button class="press" type="button" data-fq="-1" aria-label="إنقاص">−</button></div><button class="gb press" type="button" id="fAdd">إضافة إلى السلة</button></div>
+  <div class="notes">
+   <p>شاي ظل ياباني عضوي نادر، تُغطّى أوراقه قبل الحصاد لزيادة تركيز مركباته الطبيعية، مما يمنحه طابعًا ناعمًا وعمقًا واضحًا في الكوب.</p>
+   <p>يتميّز الجيوكورو بنكهة هادئة ومتوازنة، مع حضور نباتي راقٍ، ولمسة أومامي ناعمة تظهر عند التحضير بدرجة حرارة منخفضة نسبيًا.</p>
+   <p>هذا ليس مجرد شاي أخضر ياباني، بل تجربة هادئة تليق بعشّاق الشاي الأخضر الفاخر والمتدرّج في نكهته.</p>
   </div>
+ </div>
 </div></section>
 
-<section class="more pad"><div class="wrap mgrid">
-  <div>
-    <span class="eyebrow">من مصادر مختلفة حول العالم</span>
-    <h2 class="t split">أكثر من مجرد شاي</h2>
-    <p class="lead" style="color:var(--brown)">مجموعة مختارة من أنواع الشاي الفاخر، من مصادر مختلفة حول العالم، تكشف لك تنوّع النكهات، وعمق المذاق، وجمال التفاصيل في كل ورقة.</p>
-    <div class="stats">
-      <div class="stat"><b><span data-count="13">0</span>+</b><small>نوع شاي فريد</small></div>
-      <div class="stat"><b><span data-count="3">0</span></b><small>دول مصدر</small></div>
-      <div class="stat"><b><span data-count="100">0</span>%</b><small>طبيعي خالص</small></div>
-    </div>
-  </div>
-  <div class="map rv-img"><img src="img/map.webp" alt="خريطة مصادر الشاي" loading="lazy"></div>
+<section class="sec" id="world"><div class="wrap">
+ <div class="two"><div><h2 data-rise>أكثر من مجرد شاي</h2>
+ <p class="lead">مجموعة مختارة من أنواع الشاي الفاخر، من مصادر مختلفة حول العالم، تكشف لك تنوّع النكهات، وعمق المذاق، وجمال التفاصيل في كل ورقة.</p></div>
+ <div class="stats"><div><b>+13</b><small>نوع شاي فريد</small></div><div><b>3</b><small>دول مصدر</small></div><div><b>100%</b><small>طبيعي خالص</small></div></div></div>
+ <div class="sw" role="tablist" aria-label="بلد المصدر"><span class="lamp" id="swL" aria-hidden="true"></span><button class="press on" type="button" role="tab" aria-selected="true" aria-controls="o0" id="t0" data-o="0">الهند</button><button class="press" type="button" role="tab" aria-selected="false" aria-controls="o1" id="t1" data-o="1">الصين</button></div>
+ <div class="org" id="o0" role="tabpanel" aria-labelledby="t0"><h3>من قلب مزارع أسام ومرتفعات دارجيلينج</h3><div class="two">
+  <p>في الهند حيث يمتد إرث الشاي عبر أجيال طويلة، تبدأ حكاية بعض أشهر أنواع الشاي في العالم. من حدائق أسام الواسعة، ومرتفعات دارجيلينج القريبة من الهيمالايا؛ نختار أنواعًا مميزة تحمل طابع منطقتها بوضوح. ننتقي شاي أسام بعناية من مزارع ومنتجين متخصصين، يملكون خبرة في اختيار الورقة، ووقت القطف، ومراحل المعالجة؛ لذلك يصل كل نوع بطابعه الخاص؛ فشاي أسام يُعرف بقوته وعمقه، بينما يتميز شاي دارجيلينج بنعومته ورائحته الراقية.</p>
+  <p>في كل منتج من أسام نقدّم شايًا مختارًا بعناية، يعبّر عن جودة المصدر ودقة الصنع. هنا ما نرضى لك إلا الزين، عشان كذا نشتغل مع أهل المزارع مباشرة، ونختار لك الأوراق اللي تستاهل تنحط في كوبك. شاي أسام يعطيك نكهة قوية، وشاي دارجيلينج ناعم وفخم، وكل نوع له ذوقه الخاص.</p></div></div>
+ <div class="org" id="o1" role="tabpanel" aria-labelledby="t1" hidden><h3>أوراق الشاي الصيني، تنوّع في الصنعة وعمق في النكهة</h3><div class="two">
+  <p>في الصين لا تُعرف صناعة الشاي بنوع واحد فقط، بل بتنوع واسع في أساليب الزراعة والمعالجة. فمن الشاي الأخضر والأبيض إلى الأولونغ والبواير والشاي الأسود تتشكل كل ورقة بطريقة مختلفة تمنحها طابعها الخاص في اللون والرائحة والمذاق.</p>
+  <p>ننتقي شاي أسام من مزارع ومنتجين متخصصين، يملكون خبرة في اختيار الورقة، ووقت القطف، ومراحل المعالجة؛ من التذبيل، واللف، إلى الأكسدة، والتحميص، والتجفيف؛ لذلك تحمل أوراق الشاي الصيني تنوعًا واضحًا يجمع بين النعومة، العمق، وثراء التجربة. في كل منتج من أسام نقدّم شايًا مختارًا بعناية، يعكس جودة المصدر ودقة الصنع.</p></div></div>
 </div></section>
 
-<section class="wrap">
-  <div class="origin">
-    <div class="ph rv-img"><img src="img/india.webp" alt="مزارع أسام في الهند" loading="lazy"></div>
-    <div>
-      <div class="big">الهـــنــــد</div>
-      <h3>من قلب مزارع<br><em>أســـام ومرتفعات دارجيلينج</em></h3>
-      <p>في الهند حيث يمتد إرث الشاي عبر أجيال طويلة، تبدأ حكاية بعض أشهر أنواع الشاي في العالم. من حدائق أسام الواسعة، ومرتفعات دارجيلينج القريبة من الهيمالايا؛ نختار أنواعًا مميزة تحمل طابع منطقتها بوضوح. ننتقي شاي أسام بعناية من مزارع ومنتجين متخصصين، يملكون خبرة في اختيار الورقة، ووقت القطف، ومراحل المعالجة؛ لذلك يصل كل نوع بطابعه الخاص؛ فشاي أسام يُعرف بقوته وعمقه، بينما يتميز شاي دارجيلينج بنعومته ورائحته الراقية.</p>
-      <p>في كل منتج من أسام نقدّم شايًا مختارًا بعناية، يعبّر عن جودة المصدر ودقة الصنع. هنا ما نرضى لك إلا الزين، عشان كذا نشتغل مع أهل المزارع مباشرة، ونختار لك الأوراق اللي تستاهل تنحط في كوبك. شاي أسام يعطيك نكهة قوية، وشاي دارجيلينج ناعم وفخم، وكل نوع له ذوقه الخاص.</p>
-    </div>
-  </div>
-  <div class="origin rev">
-    <div class="ph rv-img"><img src="img/china.webp" alt="مزارع الشاي في الصين" loading="lazy"></div>
-    <div>
-      <div class="big">الصـــيــــن</div>
-      <h3>أوراق الشاي الصيني<br><em>تنوّع في الصنعة وعمق في النكهة</em></h3>
-      <p>في الصين لا تُعرف صناعة الشاي بنوع واحد فقط، بل بتنوع واسع في أساليب الزراعة والمعالجة. فمن الشاي الأخضر والأبيض إلى الأولونغ والبواير والشاي الأسود تتشكل كل ورقة بطريقة مختلفة تمنحها طابعها الخاص في اللون والرائحة والمذاق.</p>
-      <p>ننتقي شاي أسام من مزارع ومنتجين متخصصين، يملكون خبرة في اختيار الورقة، ووقت القطف، ومراحل المعالجة؛ من التذبيل، واللف، إلى الأكسدة، والتحميص، والتجفيف؛ لذلك تحمل أوراق الشاي الصيني تنوعًا واضحًا يجمع بين النعومة، العمق، وثراء التجربة.</p>
-      <p>في كل منتج من أسام نقدّم شايًا مختارًا بعناية، يعكس جودة المصدر ودقة الصنع.</p>
-    </div>
-  </div>
-</section>
-
-<section class="shop pad" id="shop"><div class="wrap">
-  <span class="eyebrow">المتجر</span>
-  <h2 class="t split">كل منتجات أسام</h2>
-  <div class="toolbar">
-    <div class="search"><input id="q" type="search" placeholder="ابحث عن نوع شاي…" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
-    <div class="chips" id="chips"></div>
-  </div>
-  <div class="grid g4" id="all"></div>
-  <p class="empty" id="empty">ما لقينا منتج بهذا الاسم</p>
-</div></section>
-
-<section class="contact pad" id="contact"><div class="wrap cgrid">
-  <div>
-    <span class="eyebrow" style="color:var(--gold)">نسعد بك</span>
-    <h2 class="t split">تواصل معنا</h2>
-    <p class="lead" style="color:#bcae9f">سواء كان لديك استفسار أو حجز أو مجرد رغبة في معرفة المزيد — فريق أسام دائماً هنا.</p>
-    <div class="info" style="margin-top:26px">
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><p><b>العنوان</b><span>مكة المكرمة – طريق الطائف – حي العوالي</span></p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><p><b>الجوال</b><span dir="ltr">966541507800+</span></p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><p><b>البريد الإلكتروني</b><span>info@assam1ksa.com</span></p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><p><b>ساعات العمل</b><span>ساعات الرد على الطلبات الاونلاين 8 ص - 4 م ( ماعدا الجمعة والسبت )<br>ساعات عمل الفرع ( العوالي - مكة ) يومياً : 6 ص- 1 بعد منتصف الليل<br>الجمعة : 4 م -1 بعد منتصف الليل</span></p></div>
-    </div>
-  </div>
-  <form class="cf" id="cf" novalidate>
-    <div class="fl"><input id="fn" placeholder=" " required><label for="fn">الأسم</label></div>
-    <div class="fl"><input id="fe" type="email" placeholder=" "><label for="fe">البريد الإلكتروني</label></div>
-    <div class="fl"><input id="fp" type="tel" placeholder=" " dir="rtl"><label for="fp">رقم الجوال</label></div>
-    <div class="fl"><textarea id="fm" placeholder=" " required></textarea><label for="fm">الرسالة</label></div>
-    <button class="btn" style="background:var(--gold);color:var(--dark);justify-content:center">إرسال الرسالة</button>
-  </form>
+<section class="sec" id="contact"><div class="wrap two top">
+ <div><h2 data-rise>تواصل معنا</h2>
+ <p class="lead">سواء كان لديك استفسار أو حجز أو مجرد رغبة في معرفة المزيد، فريق أسام دائماً هنا.</p>
+ <ul class="info">
+  <li><b>العنوان</b><span>مكة المكرمة، طريق الطائف، حي العوالي</span></li>
+  <li><b>الجوال</b><span dir="ltr">+966541507800</span></li>
+  <li><b>البريد الإلكتروني</b><span>info@assam1ksa.com</span></li>
+  <li><b>ساعات عمل الفرع</b><span>يومياً: 6 ص - 1 بعد منتصف الليل<br>الجمعة: 4 م - 1 بعد منتصف الليل</span></li>
+  <li><b>الرد على الطلبات الاونلاين</b><span>8 ص - 4 م (ماعدا الجمعة والسبت)</span></li>
+ </ul></div>
+ <form id="cf" novalidate>
+  <label>الاسم<input id="fn" autocomplete="name"></label>
+  <label>البريد الإلكتروني<input id="fe" type="email" autocomplete="email" dir="ltr" style="text-align:right"></label>
+  <label>رقم الجوال<input id="fp" type="tel" autocomplete="tel" dir="ltr" style="text-align:right"></label>
+  <label>الرسالة<textarea id="fm"></textarea></label>
+  <button class="gb full press">إرسال الرسالة</button>
+ </form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="fgrid">
-    <div><img src="img/logo-mark.webp" alt="أسام"><p>نسمات الشاي الفريد حيث تلتقي الفخامة بالسكينة في أجواء ساحرة.</p>
-      <div class="soc">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-        <a href="#" aria-label="Tiktok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.7 3.8 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 2.8 2.8V3H16z"/></svg></a>
-        <a href="#" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3 0 5 2.2 5 5v3l2 .5-1.5 1.5c.8 1.6 2 2.5 3.5 3-1 .8-2.3.6-3 1.5-.4.6-.2 1.5-1 1.5-1 0-1.8-.5-3 0s-1.5 1.5-2 1.5-.8-1-2-1.5-2 0-3 0c-.8 0-.6-.9-1-1.5-.7-.9-2-.7-3-1.5 1.5-.5 2.7-1.4 3.5-3L5 11.5 7 11V8c0-2.8 2-5 5-5z"/></svg></a>
-        <a href="#contact" aria-label="Whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19L4 20z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.1-.5-2-1.4-2.5-2.5l.9-1-1-2L9 8.5z"/></svg></a>
-      </div>
-    </div>
-    <div><h4>روابط سريعة</h4><a href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#shop">المتجر</a><a href="#contact">تواصل معنا</a></div>
-    <div><h4>المنتجات</h4><a href="#shop" data-goto="الشاي الأسود">الشاي الأسود</a><a href="#shop" data-goto="الشاي الأخضر">الشاي الأخضر</a><a href="#shop" data-goto="شاي الأولونغ">شاي الاولونغ</a><a href="#shop" data-goto="الشاي المنكه">الشاي المنكه</a></div>
-    <div><h4>للتواصل معنا</h4><p>مكة المكرمة<br><span dir="ltr">966541507800+</span><br>info@assam1ksa.com</p><p style="margin-top:10px"><b style="color:#fff;font-weight:500">ساعات الرد على الطلبات الاونلاين</b><br>8 ص - 4 م ( ماعدا الجمعة والسبت )<br><b style="color:#fff;font-weight:500">ساعات عمل الفرع ( العوالي - مكة )</b><br>يومياً : 6 ص- 1 بعد منتصف الليل<br>الجمعة : 4 م -1 بعد منتصف الليل</p></div>
-  </div>
-  <div class="copy"><span>© أسام جميع الحقوق محفوظة.</span><span>تصميم مقترح لواجهة الموقع</span></div>
+ <img src="img/logo-light.webp" alt="أسام" width="92" height="63" loading="lazy">
+ <p>نسمات الشاي الفريد حيث تلتقي الفخامة بالسكينة في أجواء ساحرة.</p>
+ <nav aria-label="روابط سريعة"><a href="#top">الرئيسية</a><a href="#shop">المتجر</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a></nav>
+ <p>© أسام جميع الحقوق محفوظة. هذا تصميم مقترح للعرض فقط.</p>
 </div></footer>
 
-<div class="demo">تصميم مقترح · نموذج عرض</div>
-<div class="cbar" id="cbar"><div class="l"><span class="cnt" id="cbCnt">0</span><span id="cbTot">0 ر.س</span></div><button class="btn" id="cbOpen">عرض السلة</button></div>
+<nav class="dock" id="dock" aria-label="التنقل"><span class="lamp" aria-hidden="true"></span>
+ <a class="press on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+ <a class="press" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19c3-5 6-8 10-10"/></svg>من نحن</a>
+ <a class="press" href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>المتجر</a>
+ <a class="press" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>تواصل</a>
+ <button class="press" type="button" data-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg>السلة<span class="bdg" data-n hidden>0</span></button>
+</nav>
+
 <div class="ov" id="ov"></div>
-
-<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
-  <div class="grab"></div><button class="ic cl" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="pgal" id="pGal"></div><div class="dots" id="pDots"></div>
-  <div class="sb">
-    <div class="ct" id="pCat" style="font-size:13px;color:var(--mut)"></div>
-    <h3 id="pName"></h3>
-    <div class="price" id="pPrice" style="font-size:22px;margin-top:4px"></div>
-    <div class="lbl" id="pLbl">الوزن</div>
-    <div class="opts" id="pOpts"></div>
-    <p class="desc" id="pDesc"></p>
-    <div class="buy"><div class="qty"><button data-pq="1" aria-label="زيادة">+</button><span id="pQ">1</span><button data-pq="-1" aria-label="إنقاص">−</button></div><button class="btn" id="pAdd">إضافة إلى السلة</button></div>
-  </div>
+<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="pN" tabindex="-1"><button class="x press" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="sb" data-lenis-prevent><div class="art" id="pArt"></div><h2 id="pN"></h2><span class="ct" id="pC"></span><div class="big-p" id="pP"></div><div class="opts" id="pO"></div><div class="pd" id="pD"></div>
+ <div class="foot"><div class="buy"><div class="qty"><button class="press" type="button" data-pq="1" aria-label="زيادة">+</button><span id="pQ">1</span><button class="press" type="button" data-pq="-1" aria-label="إنقاص">−</button></div><button class="gb press" type="button" id="pAdd" style="--g:var(--c)">إضافة إلى السلة</button></div></div></div>
 </div>
-
-<div class="sheet" id="csheet" role="dialog" aria-modal="true" aria-label="السلة">
-  <div class="grab"></div><button class="ic cl" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="sb" style="padding-top:22px">
-    <h3>سلة المشتريات</h3>
-    <div class="cl-list" id="cList"></div>
-    <div class="tot"><span>المجموع</span><span id="cTot">0 ر.س</span></div>
-    <p class="note">🎉 بمناسبة إطلاق موقعنا الإلكتروني الجديد: خصم 10% على جميع المنتجات، ومشتريات 200 ريال وأعلى التوصيل علينا لفترة محدودة.</p>
-    <div class="buy" style="flex-direction:column;align-items:stretch"><button class="btn" id="cGo" style="justify-content:center">إتمام الطلب</button><button class="btn ghost" id="cClear" style="justify-content:center;color:var(--brown)">إفراغ السلة</button></div>
-  </div>
+<div class="sheet" id="csheet" role="dialog" aria-modal="true" aria-labelledby="cT" tabindex="-1"><button class="x press" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="sb" data-lenis-prevent><h2 id="cT" style="font-size:26px">سلة المشتريات</h2><div id="cL"></div>
+ <div id="cB"><div class="tot"><span>المجموع</span><span id="cS"></span></div>
+ <p class="note">خصم 10% على جميع المنتجات، ومشتريات 200 ريال وأعلى التوصيل علينا لفترة محدودة.</p></div>
+ <div class="foot" id="cF"><button class="gb full press" type="button" id="cGo">إتمام الطلب</button></div></div>
 </div>
-<div class="toast" id="toast"><i>✓</i><span id="toastT"></span></div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const G=window.gsap,anim=!!G&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(anim)G.registerPlugin(ScrollTrigger);
-const fmt=n=>n.toFixed(2)+' ر.س';
-const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
-const minP=p=>Math.min(...p.v.map(v=>v.p));
-const inStock=p=>p.v.some(v=>v.s);
-const norm=s=>(s||'').replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').toLowerCase();
-
-/* marquees */
-const ann='🎉 بمناسبة إطلاق موقعنا الإلكتروني الجديد، استمتع بخصم 10% على جميع المنتجات + مشتريات 200 ريال و أعلى التوصيل علينا لفترة محدودة !';
-$('#annT').innerHTML=Array(4).fill('<span>'+ann+'</span>').join('');
-const st=['أجواء فاخرة وهادئة','أكثر من ٢٠ نوع من الشاي المختص','شاي أسام الهندي الفاخر'];
-$('#stripT').innerHTML=Array(4).fill(st.map(s=>'<span>'+s+'</span>').join('')).join('');
-
-/* cards */
-const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-function card(p){const out=!inStock(p);const multi=p.v.length>1;
-return `<button class="card rv${out?' out':''}" data-open="${p.id}">${out?'<span class="oos">نفدت الكمية</span>':''}<div class="im">${p.i.map((s,k)=>`<img src="${s}" alt="${k?'':p.n}" loading="lazy">`).join('')}</div><div class="bd"><span class="ct">${p.c.join('، ')}</span><h3>${p.n}</h3><div class="ft"><span class="price">${multi?'<small>يبدأ من </small>':''}${minP(p).toFixed(2)} <small>ر.س</small></span><span class="add" aria-hidden="true">${plus}</span></div></div></button>`}
-$('#lux').innerHTML=[2087,3924,3584].map(id=>card(byId[id])).join('');
-$('#all').innerHTML=PRODUCTS.map(card).join('');
-
-/* category counts */
-$$('.cat').forEach(c=>{const n=PRODUCTS.filter(p=>p.c.includes(c.dataset.cat)).length;c.querySelector('.n').textContent=n+' أنواع'});
-
-/* shop filter */
-const cats=['الكل','الشاي الأسود','الشاي الأخضر','شاي الأولونغ','الشاي المنكه','ماتشا','أدوات الشاي'];
-$('#chips').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
-let curCat='الكل';
-function filter(){const q=norm($('#q').value.trim());let shown=0;
- $$('#all .card').forEach(el=>{const p=byId[el.dataset.open];const ok=(curCat=='الكل'||p.c.includes(curCat))&&(!q||norm(p.n+' '+p.c.join(' ')).includes(q));el.style.display=ok?'':'none';if(ok)shown++;
-  if(ok&&anim)G.fromTo(el,{autoAlpha:0,y:16,scale:.97},{autoAlpha:1,y:0,scale:1,duration:.45,ease:'power3.out',delay:Math.min(shown*.04,.4),overwrite:true})});
- $('#empty').style.display=shown?'none':'block'}
-function setCat(c){curCat=c;$$('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c==c));filter()}
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)};
-$('#q').oninput=filter;
-$$('[data-cat],[data-goto]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();setCat(b.dataset.cat||b.dataset.goto);$('#shop').scrollIntoView({behavior:'smooth'})}));
-
-/* cat ring light follows pointer */
-$$('.cat .ring').forEach(r=>r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();r.style.setProperty('--mx',(e.clientX-b.left)/b.width*100+'%');r.style.setProperty('--my',(e.clientY-b.top)/b.height*100+'%')}));
-
-/* cart */
-let cart=JSON.parse(localStorage.getItem('assam-demo-cart')||'[]');
-const save=()=>localStorage.setItem('assam-demo-cart',JSON.stringify(cart));
-function addLine(id,vi,q){const k=id+'|'+vi;const l=cart.find(x=>x.k==k);if(l)l.q+=q;else cart.push({k,id,vi,q});save();renderCart(true)}
-function totals(){let n=0,t=0;cart.forEach(l=>{n+=l.q;t+=byId[l.id].v[l.vi].p*l.q});return{n,t}}
-let barShown=false;
-function renderCart(bump){const{n,t}=totals();
- $('#badge').textContent=n;$('#badge').classList.toggle('on',n>0);$('#cbCnt').textContent=n;$('#cbTot').textContent=fmt(t);$('#cTot').textContent=fmt(t);
- document.body.classList.toggle('has-cart',n>0);
- $('#cList').innerHTML=cart.length?cart.map((l,i)=>{const p=byId[l.id],v=p.v[l.vi];return `<div class="cline"><img src="${p.i[0]}" alt=""><div class="tx"><b>${p.n}</b><small>${v.l?v.l+' · ':''}${fmt(v.p)}</small></div><div class="qty"><button data-cq="${i}|1" aria-label="زيادة">+</button><span>${l.q}</span><button data-cq="${i}|-1" aria-label="إنقاص">−</button></div></div>`}).join(''):'<p class="note" style="text-align:center">السلة فاضية</p>';
- $('#cGo').disabled=!n;
- const want=n>0;if(want!==barShown){barShown=want;if(anim)G.to('#cbar',{yPercent:want?0:160,duration:.6,ease:want?'back.out(1.6)':'power3.in'});else $('#cbar').style.transform=want?'none':'translateY(160%)'}
- if(bump&&anim){G.fromTo('#badge',{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});G.fromTo('#cbar .cnt',{scale:1.4},{scale:1,duration:.5,ease:'back.out(3)'})}}
-$('#cList').onclick=e=>{const b=e.target.closest('[data-cq]');if(!b)return;const[i,d]=b.dataset.cq.split('|').map(Number);cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);save();renderCart()};
-$('#cClear').onclick=()=>{cart=[];save();renderCart();closeSheet()};
-$('#cGo').onclick=()=>{const{t}=totals();const lines=cart.map(l=>{const p=byId[l.id],v=p.v[l.vi];return `• ${p.n}${v.l?' ('+v.l+')':''} × ${l.q} = ${fmt(v.p*l.q)}`});
- const msg='طلب جديد من الموقع:\n'+lines.join('\n')+'\nالمجموع: '+fmt(t);toast('نموذج عرض: الطلب ما ينرسل')};
-
-function toast(t){$('#toastT').textContent=t;if(!anim){const el=$('#toast');el.style.visibility='visible';el.style.transform='translateX(-50%)';setTimeout(()=>el.style.visibility='hidden',1800);return}
- G.killTweensOf('#toast');G.timeline().to('#toast',{yPercent:0,autoAlpha:1,duration:.45,ease:'back.out(1.7)'}).to('#toast',{yPercent:-170,autoAlpha:0,duration:.35,ease:'power2.in'},'+=1.5')}
-function fly(src,from){if(!anim||!from)return;const b=from.getBoundingClientRect(),t=$('#cartBtn').getBoundingClientRect();const im=document.createElement('img');im.src=src;im.className='fly';document.body.appendChild(im);
- G.set(im,{left:b.left+b.width/2-35,top:b.top+b.height/2-35});G.to(im,{left:t.left+t.width/2-35,top:t.top+t.height/2-35,scale:.25,duration:.8,ease:'power2.in',onComplete:()=>{im.remove();G.fromTo('#cartBtn',{scale:1.25},{scale:1,duration:.4,ease:'back.out(3)'})}});G.to(im,{rotation:-25,duration:.8})}
-
-/* sheets */
-let openSheet=null;
-function showSheet(el){openSheet=el;$('#ov').classList.add('on');document.body.style.overflow='hidden';el.scrollTop=0;
- if(anim)G.to(el,{yPercent:0,autoAlpha:1,duration:.55,ease:'expo.out'});else{el.style.visibility='visible';el.style.transform='none'}}
-function closeSheet(){if(!openSheet)return;const el=openSheet;openSheet=null;$('#ov').classList.remove('on');document.body.style.overflow='';
- if(anim)G.to(el,{yPercent:105,duration:.4,ease:'power3.in',onComplete:()=>G.set(el,{autoAlpha:0})});else{el.style.transform='translateY(105%)';el.style.visibility='hidden'}}
-$('#ov').onclick=closeSheet;$$('[data-close]').forEach(b=>b.onclick=closeSheet);
-addEventListener('keydown',e=>{if(e.key=='Escape'){closeSheet();closeMenu()}});
-$('#cartBtn').onclick=$('#cbOpen').onclick=()=>{renderCart();showSheet($('#csheet'))};
-
-/* product sheet */
-let cur=null,curV=0,curQ=1;
-function firstAvail(p){const i=p.v.findIndex(v=>v.s);return i<0?0:i}
-function paintP(){const p=cur,v=p.v[curV];$('#pPrice').innerHTML=fmt(v.p*curQ).replace(' ر.س',' <small>ر.س</small>');$('#pQ').textContent=curQ;
- $$('#pOpts .opt').forEach((b,i)=>b.classList.toggle('on',i==curV));const ok=v.s;$('#pAdd').disabled=!ok;$('#pAdd').textContent=ok?'إضافة إلى السلة':'نفدت الكمية'}
-function openP(id,from){const p=cur=byId[id];curV=firstAvail(p);curQ=1;
- $('#pGal').innerHTML=p.i.map(s=>`<img src="${s}" alt="${p.n}">`).join('');$('#pDots').innerHTML=p.i.length>1?p.i.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
- $('#pCat').textContent=p.c.join('، ');$('#pName').textContent=p.n;$('#pDesc').textContent=p.d;
- const showOpts=p.v.length>1||p.v[0].l;$('#pLbl').style.display=$('#pOpts').style.display=showOpts?'':'none';
- $('#pLbl').textContent=/مل/.test(p.v[0].l||'')?'الحجم':'الوزن';
- $('#pOpts').innerHTML=p.v.map((v,i)=>`<button class="opt" data-v="${i}"${v.s?'':' disabled'}>${v.l||''} · ${v.p}</button>`).join('');
- paintP();showSheet($('#psheet'))}
-$('#pGal').onscroll=()=>{const g=$('#pGal');const i=Math.round(Math.abs(g.scrollLeft)/g.clientWidth);$$('#pDots i').forEach((d,k)=>d.classList.toggle('on',k==i))};
-$('#pOpts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){curV=+b.dataset.v;paintP()}};
-$('#psheet').addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){curQ=Math.max(1,curQ+ +b.dataset.pq);paintP()}});
-$('#pAdd').onclick=()=>{addLine(cur.id,curV,curQ);const img=$('#pGal img');closeSheet();fly(cur.i[0],img);toast('تمت الإضافة: '+cur.n)};
-document.addEventListener('click',e=>{const c=e.target.closest('[data-open]');if(c)openP(+c.dataset.open,c)});
-
-/* featured */
-const FP=byId[2201];let fV=firstAvail(FP),fQ=1;
-$('#fOpts').innerHTML=FP.v.map((v,i)=>`<button class="opt" data-v="${i}"${v.s?'':' disabled'}>${v.l}</button>`).join('');
-function paintF(){$('#fPrice').innerHTML=FP.v[fV].p.toFixed(2)+' <small>ر.س</small>';$('#fQ').textContent=fQ;$$('#fOpts .opt').forEach((b,i)=>b.classList.toggle('on',i==fV))}
-$('#fOpts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){fV=+b.dataset.v;paintF();if(anim)G.fromTo('#fPrice',{y:-8,autoAlpha:0},{y:0,autoAlpha:1,duration:.35})}};
-$('#feat').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(b){fQ=Math.max(1,fQ+ +b.dataset.fq);paintF()}});
-$('#fAdd').onclick=()=>{addLine(FP.id,fV,fQ);fly(FP.i[0],$('.fimg img'));toast('تمت الإضافة: '+FP.n)};
-paintF();
-
-/* contact form → whatsapp */
-$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fm').value.trim();
- if(!n||!m){toast('اكتب الاسم والرسالة');return}
- const t=`الاسم: ${n}\n${$('#fe').value?'البريد: '+$('#fe').value+'\n':''}${$('#fp').value?'الجوال: '+$('#fp').value+'\n':''}${m}`;
- toast('نموذج عرض: الرسالة ما تنرسل')};
-
-/* smooth anchor links (JS, so it doesn't fight ScrollTrigger) */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.goto)return;const t=a.getAttribute('href')=='#top'?document.body:document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
-
-/* menu */
-function closeMenu(){$('#mnav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
-$('#menuBtn').onclick=()=>{$('#mnav').classList.add('open');$('#menuBtn').setAttribute('aria-expanded','true')};
-$('#menuX').onclick=closeMenu;$$('#mnav a').forEach(a=>a.onclick=closeMenu);
-
-/* header */
-const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
-/* header over hero: white logo/text */
-hdr.style.setProperty('color','');
-
-/* init hidden UI */
-if(anim){G.set('#cbar',{yPercent:160,autoAlpha:1});G.set('.sheet',{yPercent:105});G.set('#toast',{xPercent:-50,yPercent:-170,autoAlpha:1})}
-else{$('#cbar').style.transform='translateY(160%)';$('#cbar').style.visibility='visible';$$('.sheet').forEach(x=>x.style.transform='translateY(105%)')}
-renderCart();
-
-/* split words */
-$$('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;o.append(i);f.append(o)}});c.replaceWith(f)}else if(c.nodeType==1&&c.tagName!='BR')walk(c)})};walk(el)});
-
-/* split paragraphs into words */
-if(anim)$$('main p.lead,.origin p,.origin h3,.fdesc p,.feat small').forEach(el=>{el.classList.add('type');const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const o=document.createElement('span');o.className='tw';o.textContent=w;f.append(o)}});c.replaceWith(f)}else if(c.nodeType==1&&c.tagName!='BR')walk(c)})};walk(el)});
-
-/* generous top/bottom margins so tall letters (أ ل ك) and dots below are never cut */
-const HID='inset(-60% 0% -60% 100%)',SHOWN='inset(-60% 0% -60% 0%)';
-if(anim){
- /* hero entrance */
- const tl=G.timeline({defaults:{ease:'expo.out'}});
- tl.from('#heroBg',{scale:1.25,duration:2.4,ease:'power2.out'})
-   .from('.hero .mk',{y:30,autoAlpha:0,duration:1.2},.3)
-   .from('.hero .en',{y:30,autoAlpha:0,duration:1.1},.45)
-   .fromTo('.hero h1 .w>span',{clipPath:HID,y:14,autoAlpha:.2},{clipPath:SHOWN,y:0,autoAlpha:1,duration:.55,stagger:.2,ease:'power1.inOut'},.6)
-   .from('.hero p.h-in,.hero div.h-in',{y:24,autoAlpha:0,duration:1,stagger:.12},.9)
-   .from('.strip',{yPercent:100,duration:1},.9);
- setTimeout(()=>G.set('.hero .h-in,.hero h1 .w>span',{clearProps:'opacity,visibility,transform'}),3200);
- /* hero parallax */
- G.to('#heroBg',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- G.fromTo('.hero .in',{y:0},{y:-60,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- /* ===== tea pour: real video frames drawn on a canvas, tied to the scroll ===== */
- (()=>{const N=124,can=$('#jCan'),ctx=can.getContext('2d'),files=[];const st={f:0};let last=-1;
-  const DIR=innerWidth/innerHeight<1.05?'tea3m/f':'tea3/f',src=i=>DIR+String(i+1).padStart(3,'0')+'.webp';
-  /* Memory: the frames stay compressed (a few MB). Only the ones around the current position are decoded,
-     and they are freed as soon as the scroll moves on. Decoding all 124 takes over 900 MB and crashes phones. */
-  const bmp=new Map(),busy=new Set();let dir=1,near=false,loading=false;
-  const decode=b=>window.createImageBitmap?createImageBitmap(b):new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=no;im.src=u});
-  const free=b=>b.close?b.close():b.src='';
-  const target=()=>Math.max(0,Math.min(N-1,Math.round(st.f)));
-  const keep=k=>{const d=(k-target())*dir;return near&&d>=-2&&d<=5};
-  const tidy=()=>{const t=target();let best=null;if(near)for(const k of bmp.keys())if(best===null||Math.abs(k-t)<Math.abs(best-t))best=k;
-   for(const [k,b] of bmp)if(!keep(k)&&k!==best){free(b);bmp.delete(k)}};
-  const pump=()=>{if(!near)return;const t=target();
-   for(const o of [0,1,2,3,4,5,-1,-2]){if(busy.size>=2)return;const j=t+o*dir;if(!files[j]||bmp.has(j)||busy.has(j))continue;busy.add(j);
-    decode(files[j]).then(b=>{busy.delete(j);if(keep(j)||(near&&!bmp.size)){bmp.set(j,b);draw()}else free(b);pump()}).catch(()=>{busy.delete(j);files[j]=null})}
-   /* frame not downloaded yet: use the closest one that is */
-   if(!files[t]&&!bmp.size&&!busy.size)for(let k=1;k<N;k++){const j=files[t-k]?t-k:files[t+k]?t+k:-1;if(j<0)continue;busy.add(j);decode(files[j]).then(b=>{busy.delete(j);if(near){bmp.set(j,b);draw()}else free(b);pump()}).catch(()=>{busy.delete(j);files[j]=null});break}};
-  /* every 4th frame first, six downloads at a time */
-  const load=()=>{if(loading)return;loading=true;const order=[];for(const a of [0,2,1,3])for(let i=a;i<N;i+=4)order.push(i);
-   const next=async()=>{while(order.length){const i=order.shift();try{const r=await fetch(src(i));if(r.ok){files[i]=await r.blob();if(Math.abs(i-target())<6)pump()}}catch(e){}}};for(let k=0;k<6;k++)next()};
-  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)load()},{rootMargin:'300% 0px'}).observe($('#journey'));
-  new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;if(near){pump();draw(true)}else tidy()},{rootMargin:'60% 0px'}).observe($('#journey'));
-  const size=()=>{const d=Math.min(devicePixelRatio||1,innerWidth/innerHeight<1.05?3:2);can.width=Math.round(can.clientWidth*d);can.height=Math.round(can.clientHeight*d);ctx.imageSmoothingQuality='high';draw(true)};
-  function draw(force){const t=target();if(st.p!==undefined&&t!==st.p)dir=t<st.p?-1:1;st.p=t;
-   let i=-1;for(const k of bmp.keys())if(i<0||Math.abs(k-t)<Math.abs(i-t))i=k;
-   if(i>=0&&(i!==last||force))paint(bmp.get(i),i);tidy();pump()}
-  function paint(im,i){last=i;
-   const W=can.width,H=can.height,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,BG='#fbfbfb';
-   ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
-   let s,dx,dy;
-   if(W/H<1.05){s=W/iw;dx=0;dy=Math.min(H*.07,H-ih*s-H*.24)}
-   else{s=H/ih*1.02;dx=W*.32-iw*s/2;dy=(H-ih*s)/2}
-   const dw=iw*s,dh=ih*s;ctx.drawImage(im,dx,dy,dw,dh);
-   /* the clip ends in a straight line above the splash: let the leaves fade out there */
-   const ty=dy+dh*.284,th=dh*.06,ft=ctx.createLinearGradient(0,ty,0,ty+th);ft.addColorStop(0,'rgba(251,251,251,1)');ft.addColorStop(.25,'rgba(251,251,251,.85)');ft.addColorStop(1,'rgba(251,251,251,0)');ctx.fillStyle=ft;ctx.fillRect(dx,dy-1,dw,ty-dy+th+1);
-   /* melt the reflection and the frame edges into the page */
-   const fb=ctx.createLinearGradient(0,dy+dh*.78,0,dy+dh);fb.addColorStop(0,'rgba(251,251,251,0)');fb.addColorStop(1,'rgba(251,251,251,1)');ctx.fillStyle=fb;ctx.fillRect(0,dy+dh*.78,W,dh*.22+2);
-   if(W/H>=1.05){const e=dw*.12;let g=ctx.createLinearGradient(dx,0,dx+e,0);g.addColorStop(0,'rgba(251,251,251,1)');g.addColorStop(1,'rgba(251,251,251,0)');ctx.fillStyle=g;ctx.fillRect(dx-1,0,e+1,H);
-     g=ctx.createLinearGradient(dx+dw-e,0,dx+dw,0);g.addColorStop(0,'rgba(251,251,251,0)');g.addColorStop(1,'rgba(251,251,251,1)');ctx.fillStyle=g;ctx.fillRect(dx+dw-e,0,e+2,H)}
-  }
-  new ResizeObserver(size).observe(can);size();
-  const caps=$$('.j-cap');G.set(caps,{autoAlpha:0,y:30});
-  const tl=G.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#journey',start:'top top',end:'+=320%',pin:true,scrub:.6,anticipatePin:1,onUpdate:s=>G.set('#jBar',{scaleX:s.progress})}});
-  tl.to(st,{f:N-1,duration:10,onUpdate:()=>draw()},0)
-    
-    .to('#jHint',{autoAlpha:0,duration:.4},0);
-  [[0,.3,3],[1,3.6,6.4],[2,7,null]].forEach(([i,a,b])=>{tl.to(caps[i],{autoAlpha:1,y:0,duration:.8,ease:'power2.out'},a);if(b)tl.to(caps[i],{autoAlpha:0,y:-30,duration:.6,ease:'power2.in'},b)});
- })();
-
- /* headings word reveal */
- /* headings: words rise out of a mask, tied to the scroll (re-writes every time you scroll down) */
- /* "handwriting": each word is uncovered from right to left (the Arabic writing direction) so letters appear one after another
-    while staying joined; words follow each other like a pen, tied to the scroll (rewrites each time you scroll down) */
- $$('.split').forEach(el=>{if(el.closest('.hero'))return;G.fromTo(el.querySelectorAll('.w>span'),{clipPath:HID,y:18,autoAlpha:.15},{clipPath:SHOWN,y:0,autoAlpha:1,ease:'none',duration:1,stagger:.85,scrollTrigger:{trigger:el,start:'top 92%',end:'top 55%',scrub:.4}})});
- $$('.type').forEach(el=>{G.fromTo(el.querySelectorAll('.tw'),{clipPath:HID,y:8,autoAlpha:.12},{clipPath:SHOWN,y:0,autoAlpha:1,ease:'none',duration:1,stagger:.8,scrollTrigger:{trigger:el,start:'top 92%',end:'bottom 60%',scrub:.4}})});
- /* images: clip reveal + inner parallax */
- $$('.rv-img').forEach(el=>{const im=el.querySelector('img');G.from(el,{clipPath:'inset(14% 8% 14% 8% round 28px)',duration:1.4,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}});
-  G.fromTo(im,{yPercent:-3},{yPercent:3,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}})});
- /* cards & feats stagger in */
- ScrollTrigger.batch('.rv',{start:'top 92%',onEnter:b=>G.from(b,{y:40,autoAlpha:0,duration:.9,ease:'expo.out',stagger:.08,clearProps:'transform,opacity,visibility'})});
- /* origin big word drift */
- $$('.origin .big').forEach(el=>G.fromTo(el,{xPercent:12},{xPercent:-8,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}}));
- /* counters */
- $$('[data-count]').forEach(el=>{const o={v:0};G.to(o,{v:+el.dataset.count,duration:2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=Math.round(o.v)})});
- /* magnetic buttons (desktop) */
- if(matchMedia('(hover:hover)').matches)$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();G.to(b,{x:(e.clientX-r.left-r.width/2)*.18,y:(e.clientY-r.top-r.height/2)*.3,duration:.4,ease:'power3.out'})});b.addEventListener('pointerleave',()=>G.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
- addEventListener('load',()=>ScrollTrigger.refresh());
-}else{$$('[data-count]').forEach(el=>el.textContent=el.dataset.count);
- $('#journey').classList.add('static');const im=new Image();im.onload=()=>{const c=$('#jCan');c.width=c.clientWidth;c.height=c.clientHeight;const k=Math.max(c.width/im.width,c.height/im.height);c.getContext('2d').drawImage(im,(c.width-im.width*k)/2,(c.height-im.height*k)/2,im.width*k,im.height*k)};im.src='tea3/f124.webp'}
-</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
