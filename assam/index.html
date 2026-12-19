@@ -150,6 +150,7 @@ input::placeholder{color:#756d67;opacity:1}
 /* contact */
 .info{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--line)}
 .info li{padding:14px 0;border-bottom:1px solid var(--line)}
+.info a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .info b{display:block;font-weight:400;font-size:14px;color:var(--mut)}
 form{display:grid;gap:16px;margin-top:40px}
 form label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
@@ -321,7 +322,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
   <span class="tagl">المنتج المتميز</span>
   <h2 data-rise>جيوكورو الياباني العضوي</h2>
   <div class="big-p" id="fP"></div>
-  <p class="deal">خصم 10% على الكمية من 1 إلى 10000</p>
+  <p class="deal">خصم 10%</p>
   <div class="opts" id="fO"></div>
   <div class="buy"><div class="qty"><button type="button" data-fq="1" aria-label="زيادة">+</button><span id="fQ">1</span><button type="button" data-fq="-1" aria-label="إنقاص">−</button></div><button class="btn" type="button" id="fAdd">إضافة إلى السلة</button></div>
   <div class="notes">
@@ -350,8 +351,8 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
  <p class="lead">سواء كان لديك استفسار أو حجز أو مجرد رغبة في معرفة المزيد، فريق أسام دائماً هنا.</p>
  <ul class="info">
   <li><b>العنوان</b><span>مكة المكرمة، طريق الطائف، حي العوالي</span></li>
-  <li><b>الجوال</b><span dir="ltr">+966541507800</span></li>
-  <li><b>البريد الإلكتروني</b><span>info@assam1ksa.com</span></li>
+  <li><b>الجوال</b><a href="tel:+966541507800" dir="ltr">+966541507800</a></li>
+  <li><b>البريد الإلكتروني</b><a href="mailto:info@assam1ksa.com" dir="ltr">info@assam1ksa.com</a></li>
   <li><b>ساعات عمل الفرع</b><span>يومياً: 6 ص - 1 بعد منتصف الليل<br>الجمعة: 4 م - 1 بعد منتصف الليل</span></li>
   <li><b>الرد على الطلبات الاونلاين</b><span>8 ص - 4 م (ماعدا الجمعة والسبت)</span></li>
  </ul></div>
@@ -386,9 +387,9 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=13"></script>
+<script src="data.js?v=14"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
