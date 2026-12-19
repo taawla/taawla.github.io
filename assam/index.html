@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/orange.webp">
+<script>/* phones: the screen height is read once, so the cup keeps its size when the browser's bar hides or shows; only turning the phone reads it again */
+(()=>{const d=document.documentElement;let w=0;const set=()=>{if(innerWidth===w||innerHeight<300)return;w=innerWidth;const on=w<960;d.style.setProperty('--sh',on?innerHeight+'px':'100svh');d.classList.toggle('short',on&&innerHeight<=700)};set();let t;addEventListener('resize',()=>{if(innerWidth===w)return;set();clearTimeout(t);t=setTimeout(()=>{w=0;set()},350)});addEventListener('load',set)})()</script>
 <script>/* the whole film is fetched first, so once it starts it never stops to buffer */
 window.FILM=matchMedia('(max-width:959px)').matches?'img/orange-film-m.mp4':'img/orange-film.mp4';
 window.FILMB=matchMedia('(prefers-reduced-motion:reduce)').matches?Promise.reject():fetch(FILM).then(r=>{if(!r.ok)throw 0;return r.blob()});FILMB.catch(()=>{})</script>
@@ -57,7 +59,7 @@ h2{font-size:clamp(27px,7.2vw,42px)}
 .menu a:last-child{border:0}
 
 /* first screen: the film of the cup */
-.hero{position:relative;height:calc(100svh - var(--hd));min-height:500px;overflow:hidden;background:#fff}
+.hero{position:relative;height:calc(var(--sh,100svh) - var(--hd));min-height:500px;overflow:hidden;background:#fff}
 .hero>.wrap{height:100%;display:flex;flex-direction:column;text-align:center;padding-bottom:max(22px,env(safe-area-inset-bottom))}
 .txt{position:relative;z-index:1;padding-top:14px}
 .hero h1{font-size:clamp(25px,7.3vw,32px)}
@@ -200,7 +202,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
  .cat:hover,.nav a:hover,footer a:hover{color:var(--green)}.sw button:hover{color:#fff}
  .opt:not(:disabled):hover{border-color:var(--green)}
 }
-@media(max-width:959px) and (max-height:700px){.hero h1{font-size:24px}.film div{height:min(100% + 14px,128vw)}}
+@media(max-width:959px){.short .hero h1{font-size:24px}.short .film div{height:min(100% + 14px,128vw)}}
 @media(max-width:350px){.card .btn{font-size:13px}.demo{font-size:11px}.txt .lead{font-size:14px}.row{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}}
 @media(min-width:700px){
  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}
@@ -244,7 +246,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .film canvas.on{opacity:1}
 /* matcha: the pour enters from the top edge of the section and turns the milk green */
 .mat{position:relative;overflow:hidden;background:#d9e5d6}
-.pour{position:relative;aspect-ratio:4/5;max-height:calc(100svh - var(--hd) - 264px);min-height:330px;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+.pour{position:relative;aspect-ratio:4/5;max-height:calc(var(--sh,100svh) - var(--hd) - 264px);min-height:330px;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
 .pour video{width:100%;height:100%;object-fit:cover;object-position:0 50%;background:url(img/pour-first.webp) 0 50%/cover}
 .mat .wrap{padding-block:6px 52px;text-align:center}
 .mat .lead{color:#2f3d35;margin:10px auto 0;max-width:36ch;text-wrap:balance}
@@ -252,7 +254,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:699px){.pour video{object-position:50% 50%;background:url(img/pour-first-m.webp) 50% 50%/cover}}
 @media(min-width:700px){.pour{aspect-ratio:16/10}}
 @media(min-width:1100px){
- .mat{height:calc(100svh - var(--hd));min-height:560px;max-height:1000px}
+ .mat{height:calc(var(--sh,100svh) - var(--hd));min-height:560px;max-height:1000px}
  .pour{position:absolute;inset:0;aspect-ratio:auto;max-height:none;min-height:0;-webkit-mask-image:none;mask-image:none}
  .mat .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:start;padding-block:0}
  .pour video{object-position:40% 50%;background-position:40% 50%}
@@ -384,9 +386,9 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=12"></script>
+<script src="data.js?v=13"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
