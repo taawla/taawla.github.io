@@ -426,7 +426,7 @@ const openProduct=(id,from)=>{const i=all[id];if(morph)endMorph();cur={i,sel:def
  const p=$('#pbody .pimg'),im=from&&from.querySelector('img');p.style.backgroundImage=`url(${IMG(i.img)})`;
  if(M&&im&&im.naturalWidth){const a=im.getBoundingClientRect(),sh=$('#psheet'),w=sh.offsetWidth;
   if(seen(a)){srcImg=im;const big=p.querySelector('img'),x=p.querySelector('.x');big.style.visibility='hidden';p.style.backgroundImage='none';
-   const b={left:(document.documentElement.clientWidth-w)/2,top:innerHeight-sh.offsetHeight,width:w,height:p.offsetHeight};
+   const b={left:(innerWidth-w)/2,top:innerHeight-sh.offsetHeight,width:w,height:p.offsetHeight};
    im.style.visibility='hidden';runMorph(im.currentSrc||im.src,a,b,srcRad(),[28,0],()=>{p.style.backgroundImage=`url(${IMG(i.img)})`;big.style.visibility=''});
    M(x,{scale:[.6,1],opacity:[0,1]},{duration:.25,ease:EO,delay:.35})}}
  openSheet($('#psheet'));rise($$('#pbody .ph1,#pbody .opt,#pbody .pfoot'))};
