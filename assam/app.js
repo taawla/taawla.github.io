@@ -40,6 +40,7 @@ const edge=()=>$('#hd').classList.toggle('on',scrollY>4);addEventListener('scrol
  v.muted=true;window.FILMB.then(b=>URL.createObjectURL(b),()=>window.FILM).then(u=>{v.src=u;return calm}).then(start);
  /* leaving never cuts it; coming back to the top plays it again from the start */
  new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.intersectionRatio>=.35;if(!e.isIntersecting)left=true;if(!seen||!ready)return;if(v.ended){if(left){v.currentTime=0;go()}}else if(v.paused)go();left=false},{threshold:[0,.35]}).observe($('#top'));
+ v.addEventListener('click',()=>{if(ready&&v.ended){v.currentTime=0;go()}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen&&!v.ended)go()});
 })();
 

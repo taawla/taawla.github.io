@@ -14,7 +14,7 @@ p{color:#655d57;padding:2px 16px 0;min-height:30px}
 .film{position:relative;flex:1;min-height:0;overflow:hidden}
 .film div{position:absolute;bottom:-10px;left:50%;height:min(100%,128vw);aspect-ratio:1440/1412;transform:translateX(-53%);background:url(../img/tea.webp) center/100% 100%}
 video{display:block;width:100%;height:100%;max-width:none}
-.b{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:520px;margin:0 auto;padding:0 14px 10px}
+.b{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:520px;margin:0 auto;padding:0 14px 10px}
 button{font:500 18px/1 Alexandria,system-ui,sans-serif;min-height:56px;border-radius:10px;border:1px solid #b9c6c0;background:#fff;color:#123d2f;cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
 button.on{background:#123d2f;color:#fff;border-color:#123d2f}
@@ -30,13 +30,13 @@ button:focus-visible{outline:2px solid #123d2f;outline-offset:3px}
 <div class="b" id="b"></div>
 <button class="r" id="r" type="button" disabled>إعادة</button>
 <script>
-const N=[['1','الورق يطلع ويرجع، كل اللقطات حادة، 5 ثواني','e'],['2','حركة كاملة متساوية، 4.6 ثواني','b'],['3','حركة كاملة أهدى، 6.5 ثواني','c'],['4','حركة كاملة أسرع، 3.2 ثواني','d'],['5','النسخة السابقة للمقارنة','old']];
+const N=[['1','طبيعية','n'],['2','طبيعية وأسرع','nf'],['3','طبيعية وأهدى شوي','ns'],['4','النسخة السابقة البطيئة','e']];
 const v=document.getElementById('v'),t=document.getElementById('t'),b=document.getElementById('b'),r=document.getElementById('r'),m=matchMedia('(max-width:959px)').matches?'-m':'';
 const url={};v.muted=true;let cur=null;
 const go=()=>{v.currentTime=0;v.play().catch(()=>{t.textContent='اضغط على الرقم عشان يشتغل'})};
 const pick=n=>{cur=n;[...b.children].forEach((x,i)=>{x.classList.toggle('on',N[i]===n);x.setAttribute('aria-pressed',N[i]===n)});t.textContent=n[0]+': '+n[1];if(v.src!==url[n[2]])v.src=url[n[2]];go()};
 N.forEach(n=>{const x=document.createElement('button');x.type='button';x.textContent=n[0];x.disabled=true;x.onclick=()=>pick(n);b.append(x);
- fetch(n[2]==='old'?'../img/tea'+m+'.mp4':n[2]+m+'.mp4').then(q=>{if(!q.ok)throw 0;return q.blob()}).then(q=>{url[n[2]]=URL.createObjectURL(q);x.disabled=false;if(n[0]==='1'&&!cur){pick(n);r.disabled=false}}).catch(()=>{x.title='ما حمّل'})});
+ fetch(n[2]+m+'.mp4').then(q=>{if(!q.ok)throw 0;return q.blob()}).then(q=>{url[n[2]]=URL.createObjectURL(q);x.disabled=false;if(n[0]==='1'&&!cur){pick(n);r.disabled=false}}).catch(()=>{x.title='ما حمّل'})});
 r.onclick=go;
 </script>
 </body>
