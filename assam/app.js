@@ -136,6 +136,24 @@ $('#pO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b){cv=
 $$('[data-pq]').forEach(b=>b.addEventListener('click',()=>{cq=Math.max(1,cq+ +b.dataset.pq);paintP()}));
 $('#pAdd').addEventListener('click',()=>{addLine(cur.id,cv,cq);hideS();toast('تمت الإضافة: '+cur.n)});
 
+/* ---------- help me choose: the reasons come from Assam's own descriptions, sold-out teas are skipped ---------- */
+(()=>{const T={
+ hot:{q:'كيف تحب كوبك؟',o:[['خفيف وهادي','طعم ناعم ومنعش','light'],['غني وعميق','طعم واضح ويبقى في الفم','rich']]},
+ light:{q:'أي طعم أقرب لك؟',o:[['عشبي','طعم الشاي الأخضر',[2209,2103]],['زهري','رائحة زهور ناعمة',[3140,2068]]]},
+ rich:{q:'أي طعم أقرب لك؟',o:[['عسل وكاكاو','شاي أسود بحلاوة طبيعية',[3584,3576]],['زهور وخوخ','أولونغ بعطر واضح',[2113,3924]],['شاي أسود صافي','ناعم بدون سكر',[3915,2189]],['أخضر ياباني فاخر','هادي وله عمق',[2201,2103]]]},
+ cold:{q:'أي نكهة تفضّل؟',o:[['فانيليا','ماتشا بنكهة ناعمة',[4553,4548]],['كراميل','ماتشا بحلاوة دافئة',[4548,4553]]]},
+ start:{q:'كيف تحب تشربه؟',o:[['ساخن','','hot'],['بارد','','cold']]}};
+ const WHY={2209:'نكهات عشبية واضحة، وقوام خفيف ومنعش.',2103:'طعم أخضر ناعم وخفيف، يناسب كل يوم.',3140:'شاي أخضر معطّر بأزهار الياسمين الطبيعية.',2068:'أولونغ هادي برائحة زهرية خفيفة.',3584:'نكهة عميقة مع لمسة عسل وكاكاو خفيفة.',3576:'حلاوة طبيعية مع إيحاءات كاكاو وعسل.',2113:'عطر قوي قريب من الخوخ والزهر والعسل.',3924:'طابع زهري ناعم، ولمسة عسلية، وقوام حريري.',3915:'قوام مخملي ممتلئ، لمحبي الشاي الصافي دون سكر.',2189:'نكهة ناعمة ومتوازنة مع لمسة زهرية خفيفة.',2201:'شاي ظل نادر، ناعم وفيه عمق واضح.',4553:'قوام غني وناعم مع لمسة فانيليا حلوة.',4548:'قوام ناعم مع لمسة كراميل حلوة.'};
+ const B=$('#hB'),sh=$('#qsheet');let path=['start'];
+ const show=()=>{const k=path[path.length-1];
+  if(Array.isArray(k)){const L=k.map(i=>byId[i]).filter(inStock);
+   B.innerHTML=`<span class="hs">حسب إجاباتك</span><h2 id="hT">${L.length>1?'هذي أنسب لك':'هذا أنسب لك'}</h2>`+(L.map(p=>`<div class="hr"><span class="pic">${pic(p,1)}</span><h3>${p.n}</h3><div><p>${WHY[p.id]}</p><span class="price">${p.v.length>1?'<small>يبدأ من</small> ':''}${money(p.v[firstV(p)].p)}</span></div><button class="btn line" type="button" data-add="${p.id}">إضافة إلى السلة</button></div>`).join('')||'<p class="empty">نفدت الكمية حاليًا، جرّب اختيار ثاني</p>')+'<button class="hb" type="button" data-hn="-2">ابدأ من جديد</button>';render()}
+  else B.innerHTML=`<span class="hs">السؤال ${path.length}</span><h2 id="hT">${T[k].q}</h2><div class="ho">${T[k].o.map((o,i)=>`<button type="button" data-hn="${i}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>`+(path.length>1?'<button class="hb" type="button" data-hn="-1">رجوع</button>':'');
+  sh.querySelector('.sb').scrollTop=0;if(anim)G.fromTo(B,{opacity:0},{opacity:1,duration:.2,ease:'power2.out',overwrite:true,clearProps:'opacity'})};
+ $('#hGo').addEventListener('click',()=>{path=['start'];show();showS(sh)});
+ B.addEventListener('click',e=>{const b=e.target.closest('[data-hn]');if(!b)return;const i=+b.dataset.hn;if(i===-2)path=['start'];else if(i===-1)path.pop();else path.push(T[path[path.length-1]].o[i][2]);show();sh.focus({preventScroll:true})});
+})();
+
 /* ---------- featured ---------- */
 const F=byId[2201];let fv=firstV(F),fq=1;$('#fO').innerHTML=optsHTML(F,fv);
 const paintF=()=>{$('#fP').innerHTML=money(F.v[fv].p*fq);$('#fQ').textContent=fq;mark('#fO',fv)};paintF();
