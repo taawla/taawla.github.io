@@ -35,10 +35,10 @@ const DUAL=/[ئبتثجحخسشصضطظعغفقكلمنهيـ]/,JOIN=/[آأؤإ�
 const letters=w=>{const u=[];for(const ch of w){if(u.length&&(MARK.test(ch)||(/[اأإآ]/.test(ch)&&/^ل[\u064B-\u0652]*$/.test(u[u.length-1]))))u[u.length-1]+=ch;else u.push(ch)}
  const last=x=>[...x].filter(c=>!MARK.test(c)).pop();
  return u.map((x,i)=>{const a=i>0&&DUAL.test(last(u[i-1]))&&JOIN.test(x[0]),b=i<u.length-1&&DUAL.test(last(x))&&JOIN.test(u[i+1][0]);return `<span class="lt">${a?Z:''}${x}${b?Z:''}</span>`}).join('')};
-const riseIn=(el,delay=0)=>{el.classList.remove('pre');if(!anim)return;if(el._stop)el._stop();const text=el.textContent;
+const riseIn=(el,delay=0,fast)=>{el.classList.remove('pre');if(!anim)return;if(el._stop)el._stop();const text=el.textContent;
  el.setAttribute('aria-label',text);el.innerHTML=text.split(' ').map(w=>`<span class="wd" aria-hidden="true">${letters(w)}</span>`).join(' ');
  const back=()=>{el._stop=null;t.kill();el.textContent=text;el.removeAttribute('aria-label')};
- const t=G.fromTo(el.querySelectorAll('.lt'),{yPercent:125},{yPercent:0,duration:.75,ease:'expo.out',stagger:.02,delay,onComplete:()=>back()});el._stop=back};
+ const t=G.fromTo(el.querySelectorAll('.lt'),{yPercent:125},{yPercent:0,duration:fast?.5:.75,ease:'expo.out',stagger:fast?.01:.02,delay,onComplete:()=>back()});el._stop=back};
 if(anim){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);riseIn(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
  $$('[data-rise]').forEach(h=>{h.classList.add('pre');io.observe(h)})}
 
@@ -84,26 +84,27 @@ let paintScene=()=>{};
  /* sentences change as the tea moves; each one rises once and stays put */
  const caps=$$('.cap'),hs=caps.map(c=>c.firstElementChild);let at=0;
  const show=i=>{if(i===at)return;const o=caps[at];at=i;hs.forEach((h,k)=>{if(k!==i&&h._stop)h._stop()});caps.forEach(c=>c!==o&&c.classList.remove('on'));
-  G.killTweensOf(caps);G.to(o,{opacity:0,y:-10,duration:.18,ease:'power2.out',onComplete:()=>{o.classList.remove('on');G.set(o,{clearProps:'all'})}});const c=caps[i];G.set(c,{clearProps:'all'});c.classList.add('on');riseIn(hs[i],.1)};
+  G.killTweensOf(caps);G.to(o,{opacity:0,y:-10,duration:.18,ease:'power2.out',onComplete:()=>{o.classList.remove('on');G.set(o,{clearProps:'all'})}});const c=caps[i];G.set(c,{clearProps:'all'});c.classList.add('on');riseIn(hs[i],.05,i>0)};
  if(anim){riseIn(hs[0],.35);
   G.timeline({delay:.15}).to(L,{on:.55,duration:.09}).to(L,{on:.12,duration:.08}).to(L,{on:.8,duration:.1}).to(L,{on:.4,duration:.09}).to(L,{on:1,duration:.9,ease:'power2.out'}).eventCallback('onUpdate',()=>paintScene());
-  /* one swipe plays the whole scene: every frame is shown in order, the page waits for it, then scrolls on as usual */
-  const END=N-6,FPS=27;let state='idle',seen=false,lock=false,pf=0,stall=0,began=0;
+  /* one swipe down plays the whole scene, coming back up plays it backwards; every frame is shown in order */
+  const END=N-6,FPS=40;let way=0,seen=false,lock=false,pf=0,stall=0,began=0,sy=scrollY;
   const unlock=unhold=()=>{if(!lock)return;lock=false;if(lenis&&!open)lenis.start()};
-  const step=(t,dt)=>{dt=Math.min(dt,50);let n=Math.min(END,pf+dt/1000*FPS);const a=Math.floor(pf);
-   for(let i=a+1;i<=Math.floor(n);i++)if(!bmp.has(i)){stall+=dt;if(stall<700)n=i-.001;break}
-   if(Math.floor(n)>a){stall=0;L.f=Math.floor(n);paint()}else if(!bmp.has(a))pump();pf=n;const p=pf/END;
-   show(p<.34?1:p<.67?2:3);if(p>.86||performance.now()-began>7000)unlock();if(pf>=END){state='done';G.ticker.remove(step)}};
-  const play=hold=>{if(state!=='idle')return;state='play';pf=0;stall=0;began=performance.now();lock=hold;if(hold&&lenis)lenis.stop();G.ticker.add(step)};
-  const reset=()=>{if(state==='idle')return;G.ticker.remove(step);unlock();state='idle';seen=true;L.f=0;show(0)};
-  new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)reset()}).observe($('#top'));
+  const halt=()=>{G.ticker.remove(step);way=0;unlock()};
+  const step=(t,dt)=>{dt=Math.min(dt,50);const c=L.f;let n=Math.max(0,Math.min(END,pf+way*dt/1000*FPS)),to=way>0?Math.floor(n):Math.ceil(n);
+   for(let i=c+way;(to-i)*way>=0;i+=way)if(!bmp.has(i)){stall+=dt;if(stall<700){to=i-way;n=i-way*.001}break}
+   if(to!==c){stall=0;L.f=to;paint()}else if(!bmp.has(c))pump();pf=n;const p=pf/END;
+   show(way>0?(p<.34?1:p<.67?2:3):p<.55?0:at);if(p>.86||performance.now()-began>6000)unlock();if(way>0?pf>=END:pf<=0){if(way>0)seen=true;halt()}};
+  const play=(w,hold)=>{if(way===w||(w>0?pf>=END:pf<=0))return;way=w;stall=0;began=performance.now();G.ticker.remove(step);G.ticker.add(step);if(hold){lock=true;if(lenis)lenis.stop()}else unlock()};
+  /* once the scene is out of sight it waits, finished, to be played back on the way up */
+  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)return;halt();seen=true;pf=L.f=END;show(3);paintScene()}).observe($('#top'));
   const swallow=e=>{if(e.cancelable)e.preventDefault();e.stopPropagation()},top=()=>scrollY<12&&!open;
   let ty=0,tx=0,fresh=false;
-  addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;fresh=true;if(seen&&state==='play')unlock()},{passive:true});
-  addEventListener('touchmove',e=>{if(open)return;const dy=e.touches[0].clientY-ty;if(fresh&&state==='idle'&&top()&&dy<0&&Math.abs(dy)>=Math.abs(e.touches[0].clientX-tx))play(true);fresh=false;if(lock&&e.cancelable)e.preventDefault()},{passive:false});
-  addEventListener('wheel',e=>{if(open||e.ctrlKey)return;if(state==='idle'&&top()&&e.deltaY>0)play(true);if(lock)swallow(e)},{passive:false,capture:true});
-  addEventListener('keydown',e=>{if(open||document.activeElement!==document.body||!['ArrowDown','PageDown',' '].includes(e.key))return;if(state==='idle'&&top())play(true);if(lock)swallow(e)},true);
-  addEventListener('scroll',()=>{if(state==='idle'&&scrollY>20&&scrollY<innerHeight*.6)play(false)},{passive:true});
+  addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;fresh=true;if(seen&&way>0)unlock()},{passive:true});
+  addEventListener('touchmove',e=>{if(open)return;const dy=e.touches[0].clientY-ty;if(fresh&&top()&&dy&&Math.abs(dy)>=Math.abs(e.touches[0].clientX-tx)&&!(way>0&&dy<0))play(dy<0?1:-1,dy<0);fresh=false;if(lock&&e.cancelable)e.preventDefault()},{passive:false});
+  addEventListener('wheel',e=>{if(open||e.ctrlKey)return;if(top()&&!lock&&e.deltaY&&!(way>0))play(e.deltaY>0?1:-1,e.deltaY>0);if(lock)swallow(e)},{passive:false,capture:true});
+  addEventListener('keydown',e=>{if(open||document.activeElement!==document.body||!['ArrowDown','PageDown',' '].includes(e.key))return;if(top()&&way<1)play(1,true);if(lock)swallow(e)},true);
+  addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(lock||Math.abs(d)<2||scrollY>innerHeight*.6)return;if(d<0)play(-1);else if(scrollY>20)play(1)},{passive:true});
   /* the light leans towards the finger */
   const lean=e=>{if(scrollY>$('#top').offsetHeight)return;G.to(L,{px:e.clientX/innerWidth*2-1,py:e.clientY/innerHeight*2-1,duration:.7,ease:'power3.out',overwrite:'auto',onUpdate:paintScene})};
   $('#top').addEventListener(FINE?'pointermove':'pointerdown',lean,{passive:true})}
