@@ -41,6 +41,35 @@ const edge=()=>$('#hd').classList.toggle('on',scrollY>4);addEventListener('scrol
  /* leaving never cuts it; coming back to the top plays it again from the start */
  new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.intersectionRatio>=.35;if(!e.isIntersecting)left=true;if(!seen||!ready)return;if(v.ended){if(left){v.currentTime=0;go()}}else if(v.paused)go();left=false},{threshold:[0,.35]}).observe($('#top'));
  v.addEventListener('click',()=>{if(ready&&v.ended){v.currentTime=0;go()}});
+ /* after the splash the tea keeps swaying inside the still cup: only the liquid is redrawn, the glass and the printed logo never move */
+ const c=$('#sway'),im=new Image();let gl=null,U={},raf=0,phi=0,age=0,last=0,on=false,vis=true;
+ const VS='attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+ const FS=`precision highp float;varying vec2 p;uniform sampler2D t;uniform float A,B,C,L;
+ vec3 at(float x,float y){return texture2D(t,vec2(x/580.,clamp(y,.5,539.5)/1080.)).rgb;}
+ void main(){float x=p.x*580.,y=p.y*540.,u=clamp((x-290.)/264.,-1.,1.);
+  float h=A*sin(1.5708*u)+B*cos(3.1416*u)+C*sin(4.7124*u),d=y-114.-h;
+  vec3 air=at(x,y<100.?y:200.-y),tea=at(x,y-h*(1.-smoothstep(18.,150.,d)));
+  tea*=1.+L*u*smoothstep(12.,110.,d)*(1.-smoothstep(330.,470.,d));
+  vec3 k=mix(air,tea,smoothstep(-13.,-8.,d))*texture2D(t,vec2(x/580.,(540.+clamp(y,.5,539.5))/1080.)).r;
+  float o=smoothstep(14.,24.,x)*(1.-smoothstep(556.,566.,x))*smoothstep(2.,30.,y)*(1.-smoothstep(430.,535.,y));
+  gl_FragColor=vec4(k*o,o);}`;
+ const setup=()=>{try{gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return;const P=gl.createProgram();
+   for(const [k,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(P,h)}
+   gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS)){gl=null;return}gl.useProgram(P);
+   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const [k,w] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,w);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const k of 'ABCL')U[k]=gl.getUniformLocation(P,k)}catch(e){gl=null}};
+ const draw=now=>{raf=0;if(!on||!vis||document.hidden){last=0;return}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;age+=dt;
+  /* begins exactly where the film stops (surface at its highest, speed zero), then calms into a slow steady sway */
+  phi+=dt*6.2832/(2.5-1.2*Math.exp(-age/2.2));const s=1-Math.exp(-age/1.2),amp=(19+7*Math.exp(-age/2.5))*(1+.14*s*Math.sin(age*.43));
+  gl.uniform1f(U.A,amp*Math.cos(phi));gl.uniform1f(U.B,s*2.6*Math.sin(phi*2+.7));gl.uniform1f(U.C,s*1.9*Math.sin(phi*1.37));gl.uniform1f(U.L,s*.075*Math.cos(phi-.5));
+  gl.drawArrays(gl.TRIANGLES,0,3);raf=requestAnimationFrame(draw)};
+ const wake=()=>{if(on&&!raf){last=0;raf=requestAnimationFrame(draw)}};
+ const ready2=new Promise(r=>{im.onload=()=>{setup();r()};im.onerror=r;im.src='img/tea-still.webp'});
+ v.addEventListener('ended',()=>ready2.then(()=>{if(!v.ended)return;if(!gl){v.style.opacity=0;return}on=true;phi=age=0;wake();c.classList.add('on')}));
+ v.addEventListener('play',()=>{on=false;v.style.opacity='';c.classList.remove('on')});
+ c.addEventListener('webglcontextlost',()=>{on=false;gl=null;c.classList.remove('on');v.style.opacity=0});
+ new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;wake()}).observe(c);document.addEventListener('visibilitychange',wake);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen&&!v.ended)go()});
 })();
 
