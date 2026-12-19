@@ -16,7 +16,7 @@ $('#all').innerHTML=PRODUCTS.map(card).join('');
 const riseIn=(el,delay=0)=>{el.classList.remove('pre');if(!anim)return;if(el._stop)el._stop();const text=el.textContent;
  el.setAttribute('aria-label',text);el.innerHTML=text.split(' ').map(w=>`<span class="wd" aria-hidden="true"><span class="lt">${w}</span></span>`).join(' ');
  const back=()=>{el._stop=null;t.kill();el.textContent=text;el.removeAttribute('aria-label')};
- const t=G.fromTo(el.querySelectorAll('.lt'),{yPercent:130},{yPercent:0,duration:.8,ease:'power3.out',stagger:.045,delay,onComplete:()=>back()});el._stop=back};
+ const t=G.fromTo(el.querySelectorAll('.lt'),{yPercent:130},{yPercent:0,duration:.8,ease:'power3.out',stagger:.045,delay,onComplete:()=>back()});el._stop=back;setTimeout(()=>{if(el._stop===back)back()},delay*1000+2600)};
 if(anim){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){io.unobserve(e.target);riseIn(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
  $$('[data-rise]').forEach(h=>{h.classList.add('pre');io.observe(h)});riseIn($('#h1'),.1)}
 
@@ -73,6 +73,18 @@ const edge=()=>$('#hd').classList.toggle('on',scrollY>4);addEventListener('scrol
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen&&!v.ended)go()});
 })();
 
+/* ---------- matcha: fetched when it is near, plays once when it is on screen, again after leaving and coming back ---------- */
+(()=>{const v=$('#mvid'),box=$('#matcha');if(RM){v.style.backgroundImage=`url(img/pour-last${matchMedia('(max-width:699px)').matches?'-m':''}.webp)`;return}
+ let ready=false,seen=false,left=false,asked=false;const touch=['touchend','click','keydown'];
+ const go=()=>{if(!ready||!seen||document.hidden)return;const p=v.play();if(p)p.then(()=>touch.forEach(t=>removeEventListener(t,go))).catch(()=>touch.forEach(t=>addEventListener(t,go,{passive:true})))};
+ const load=()=>{if(asked)return;asked=true;const f=matchMedia('(max-width:699px)').matches?'img/pour-m.mp4':'img/pour.mp4';
+  fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b),()=>f).then(u=>{v.muted=true;v.preload='auto';v.src=u;ready=true;go()})};
+ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'150% 0px'}).observe(box);
+ new IntersectionObserver(es=>{const e=es[es.length-1];seen=e.intersectionRatio>=.5;if(!e.isIntersecting)left=true;if(!seen)return;if(v.ended){if(left){v.currentTime=0;go()}}else if(v.paused)go();left=false},{threshold:[0,.5]}).observe(v);
+ v.addEventListener('click',()=>{if(ready&&v.ended){v.currentTime=0;go()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!v.ended)go()});
+})();
+
 /* ---------- shop ---------- */
 let cat='الكل';
 $('#cats').innerHTML=CATS.map((c,i)=>`<button class="cat${i?'':' on'}" type="button" data-m="${c}" aria-pressed="${!i}">${c}</button>`).join('');
@@ -82,6 +94,7 @@ $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b||
  filter();const top=$('#all').getBoundingClientRect().top,lim=HD()+$('.cats').offsetHeight;if(top<lim)goTo(scrollY+top-lim-26);
  if(anim)G.fromTo('#all',{opacity:0},{opacity:1,duration:.25,ease:'power2.out',overwrite:true,clearProps:'opacity'})});
 $('#q').addEventListener('input',filter);
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{$('#q').value='';const t=$(`.cat[data-m="${b.dataset.go}"]`);if(t.classList.contains('on'))filter();else t.click()}));
 
 /* ---------- cart ---------- */
 const KEY='assam-light-cart';let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]').filter(l=>byId[l.id]&&byId[l.id].v[l.v])}catch(e){}
