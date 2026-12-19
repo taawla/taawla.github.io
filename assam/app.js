@@ -65,7 +65,7 @@ const edge=()=>$('#hd').classList.toggle('on',scrollY>4);addEventListener('scrol
   gl.uniform1f(U.A,amp*Math.cos(phi));gl.uniform1f(U.D,s*9*Math.sin(phi-.6)+s*4*Math.sin(age*.7));gl.uniform1f(U.B,s*2.6*Math.sin(phi*2+.7));gl.uniform1f(U.C,s*1.9*Math.sin(phi*1.37));gl.uniform1f(U.L,s*.075*Math.cos(phi-.5));
   gl.drawArrays(gl.TRIANGLES,0,3);raf=requestAnimationFrame(draw)};
  const wake=()=>{if(on&&!raf){last=0;raf=requestAnimationFrame(draw)}};
- const ready2=new Promise(r=>{im.onload=()=>{setup();r()};im.onerror=r;im.src='img/tea-still.webp'});
+ const ready2=new Promise(r=>{im.onload=()=>{setup();r()};im.onerror=r;im.src='img/orange-still.webp'});
  v.addEventListener('ended',()=>ready2.then(()=>{if(!v.ended)return;if(!gl){v.style.opacity=0;return}on=true;phi=age=0;wake();c.classList.add('on')}));
  v.addEventListener('play',()=>{on=false;v.style.opacity='';c.classList.remove('on')});
  c.addEventListener('webglcontextlost',()=>{on=false;gl=null;c.classList.remove('on');v.style.opacity=0});
