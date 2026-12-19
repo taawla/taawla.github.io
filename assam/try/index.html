@@ -30,7 +30,7 @@ button:focus-visible{outline:2px solid #123d2f;outline-offset:3px}
 <div class="b" id="b"></div>
 <button class="r" id="r" type="button" disabled>إعادة</button>
 <script>
-const N=[['1','طبيعية','n'],['2','طبيعية وأسرع','nf'],['3','طبيعية وأهدى شوي','ns'],['4','النسخة السابقة البطيئة','e']];
+const N=[['1','دفعة وحدة بدون وقفة','o'],['2','دفعة وحدة وأسرع','of'],['3','دفعة وحدة وأهدى','os'],['4','السابقة اللي توقف فوق','n']];
 const v=document.getElementById('v'),t=document.getElementById('t'),b=document.getElementById('b'),r=document.getElementById('r'),m=matchMedia('(max-width:959px)').matches?'-m':'';
 const url={};v.muted=true;let cur=null;
 const go=()=>{v.currentTime=0;v.play().catch(()=>{t.textContent='اضغط على الرقم عشان يشتغل'})};
