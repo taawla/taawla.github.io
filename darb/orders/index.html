@@ -10,12 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="طلبات الدرب">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d2340;--bg:#eef2f8;--line:#e0e7f1;--ink:#0d2340;--mut:#617590;--acc:#2f7cf6;--acc-d:#1f66d9;--new:#ff8a3d;--prep:#2f7cf6;--ok:#22b573;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--navy:#0d2340;--bg:#eef2f8;--line:#e0e7f1;--ink:#0d2340;--mut:#617590;--acc:#2f7cf6;--acc-d:#1f66d9;--new:#e8702a;--new-t:#fff0e6;--prep:#2f7cf6;--prep-t:#e8f1ff;--ok:#158a55;--ok-t:#e4f6ed;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 
@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .lock{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;display:grid;place-items:center;padding:24px}
 .lock.off{display:none}
 .lk{width:min(340px,100%);text-align:center}
-.lk .mark{width:58px;height:58px;border-radius:18px;background:#fff;color:var(--navy);display:grid;place-items:center;font:800 26px Rubik;margin:0 auto 16px}
+.lk .mark{width:58px;height:58px;border-radius:18px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 26px "Readex Pro";margin:0 auto 16px}
 .lk h1{margin:0;font-size:26px}
 .lk p{color:#a9bcd8;margin:6px 0 22px;font-size:15px}
 .dots{display:flex;justify-content:center;gap:14px;margin-bottom:22px;direction:ltr}
@@ -38,67 +38,99 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 
 /* top bar */
 .top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px}
-.top .mark{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font:800 19px Rubik;flex:none}
-.top b{display:block;font-size:17px}
-.st{font-size:13px;color:#a9bcd8;display:flex;align-items:center;gap:6px}
-.st i{width:8px;height:8px;border-radius:50%;background:#ffb020}
+.top .mark{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 19px "Readex Pro";flex:none}
+.top b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.st{font-size:13px;color:#a9bcd8;display:flex;align-items:center;gap:7px}
+.st i{width:8px;height:8px;border-radius:50%;background:#ffb020;flex:none}
 .st.live i{background:#3ccf8e;box-shadow:0 0 0 4px rgba(60,207,142,.2)}
-.top .sp{margin-inline-start:auto;display:flex;gap:8px}
-.ib{min-height:40px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;display:flex;align-items:center;gap:6px;transition:background .2s}
-.ib svg{width:18px;height:18px}
+.top .sp{margin-inline-start:auto;display:flex;align-items:center;gap:20px}
+.clock{display:none}
+.ib{min-height:44px;padding:0 14px;border-radius:13px;background:rgba(255,255,255,.1);font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;transition:background .2s,transform .12s}
+.ib:active{transform:scale(.96)}
+.ib svg{width:19px;height:19px}
 @media (hover:hover){.ib:hover{background:rgba(255,255,255,.18)}}
 
 /* tabs (phone) */
-.tabs{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#47607f;font-weight:500;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;justify-content:center;min-height:44px;padding:0 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#47607f;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px}
 .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tabs b{min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-size:13px;background:var(--bg);color:var(--ink)}
+.tabs b{min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--bg);color:var(--ink)}
 .tabs button.on b{background:rgba(255,255,255,.2);color:#fff}
 
 /* board */
 .board{display:grid;gap:16px;padding:14px 16px 40px}
-.col h2{display:none;font-size:17px;margin:0 0 10px;align-items:center;gap:8px}
-.col h2 i{width:10px;height:10px;border-radius:50%}
-.col{display:none}
+.col{--c:var(--new);--t:var(--new-t);display:none}
+.col[data-col=prep]{--c:var(--prep);--t:var(--prep-t)}
+.col[data-col=ready]{--c:var(--ok);--t:var(--ok-t)}
 .col.on{display:block}
-.list{display:grid;gap:12px}
-.empty{color:var(--mut);text-align:center;padding:40px 10px;font-size:15px}
-@media (min-width:860px){
-  .tabs{display:none}
-  .board{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-  .col,.col.on{display:block}
-  .col h2{display:flex}
-}
+.col h2{display:none}
+.list{display:grid;gap:14px;align-content:start}
+.empty{color:var(--mut);text-align:center;padding:56px 16px;display:grid;justify-items:center;gap:4px}
+.empty svg{width:60px;height:60px;padding:16px;border-radius:20px;background:var(--t);color:var(--c);margin-bottom:12px}
+.empty strong{color:var(--ink);font-size:17px;font-weight:600}
+.empty span{font-size:14px;max-width:28ch;text-wrap:balance}
 
 /* order card */
-.oc{background:#fff;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 26px -18px rgba(13,35,64,.5);border-top:5px solid var(--new)}
-.oc.prep{border-top-color:var(--prep)}
-.oc.ready{border-top-color:var(--ok)}
+.oc{background:#fff;border-radius:22px;padding:16px;border:1px solid var(--line);box-shadow:0 14px 28px -24px rgba(13,35,64,.55)}
 .oc.fresh{animation:in .45s var(--ease),glow 1.6s 3}
 @keyframes in{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,138,61,.35)}}
-.oh{display:flex;align-items:start;justify-content:space-between;gap:10px}
-.on-{font-size:13px;color:var(--mut)}
-.tb{font-size:26px;font-weight:800;line-height:1.1}
-.tb small{font-size:14px;font-weight:500;color:var(--mut);margin-inline-start:6px}
-.ago{font-size:13px;color:var(--mut);white-space:nowrap}
-.its{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.its li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
-.its .q{min-width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-weight:700}
-.its .n{font-weight:600;font-size:17px;line-height:1.3}
-.its .d{font-size:13.5px;color:var(--mut);line-height:1.35}
-.its .p{color:var(--mut);font-size:14px;white-space:nowrap}
-.note{margin-top:10px;background:#fff6e8;border-radius:12px;padding:8px 12px;font-size:15px;color:#7a4a12}
-.of{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.tot{font-weight:800;font-size:19px}
-.go{margin-inline-start:auto;min-height:48px;padding:0 18px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;transition:background .2s,transform .12s}
-.go:active{transform:scale(.96)}
-.oc:not(.prep):not(.ready) .go{background:var(--new)}
-.oc.ready .go{background:var(--ok)}
-@media (hover:hover){.go:hover{filter:brightness(.93)}}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(232,112,42,.3)}}
+.oh{display:flex;align-items:center;gap:12px}
+.tn{flex:none;min-width:58px;height:58px;padding:0 8px;border-radius:17px;background:var(--t);color:var(--c);display:grid;place-items:center;font-size:27px;font-weight:700;line-height:1}
+.tb{font-size:19px;font-weight:600;line-height:1.35}
+.on-{font-size:14px;color:var(--mut)}
+.ago{margin-inline-start:auto;align-self:start;font-size:13.5px;font-weight:500;color:#47607f;background:var(--bg);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.its{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
+.its li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:start}
+.its .q{min-width:32px;height:32px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;font-size:16px}
+.its .n{font-weight:500;font-size:17px;line-height:1.4;padding-top:3px}
+.its .d{font-size:14px;color:var(--mut);line-height:1.5}
+.its .p{color:var(--mut);font-size:14.5px;white-space:nowrap;padding-top:5px}
+.note{margin-top:14px;background:#fff5e2;border-radius:13px;padding:10px 13px;font-size:15.5px;line-height:1.5;color:#6d4310;overflow-wrap:anywhere}
+.note b{font-weight:600}
+.of{display:flex;align-items:center;gap:14px;margin-top:16px}
+.tot{font-weight:700;font-size:21px;white-space:nowrap}
+.tot small{font-size:14px;font-weight:500;color:var(--mut)}
+.go{flex:1;min-height:52px;padding:0 16px;border-radius:15px;background:var(--navy);color:#fff;font-size:16.5px;font-weight:600;transition:filter .2s,transform .12s}
+.go:active{transform:scale(.97)}
+.go:disabled{opacity:.6}
+.col[data-col=prep] .go{background:#2169e0}
+.col[data-col=ready] .go{background:var(--ok)}
+@media (hover:hover){.go:hover{filter:brightness(1.14)}}
+
+/* counter screen: iPad sideways and computers, three full-height lanes */
+@media (min-width:860px){
+  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .tabs,.hint{display:none}
+  .top{padding:16px 24px;gap:14px}
+  .top .mark{width:50px;height:50px;border-radius:15px;font-size:23px}
+  .top b{font-size:21px}
+  .st{font-size:14.5px}
+  .clock{display:block;font-size:30px;font-weight:600;line-height:1}
+  .ib{min-height:48px;padding:0 18px;font-size:15.5px}
+  .board{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:18px 24px 24px}
+  .col,.col.on{display:flex;flex-direction:column;min-height:0;background:#e2e9f3;border-radius:26px;overflow:hidden}
+  .col h2{display:flex;align-items:center;justify-content:space-between;margin:0;padding:18px 20px 14px;font-size:20px;font-weight:600;line-height:1.3}
+  .col h2 b{min-width:38px;height:38px;padding:0 10px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:600}
+  .col h2 b.z{background:#fff;color:var(--mut)}
+  .list{flex:1;min-height:0;overflow-y:auto;padding:2px 14px 16px;scrollbar-width:thin;scrollbar-color:#b4c2d6 transparent}
+  .empty{align-self:center;padding:0 16px 60px}
+  .list:has(.empty){align-content:center}
+}
+@media (min-width:1280px){
+  .oc{padding:20px}
+  .tn{min-width:68px;height:68px;font-size:32px;border-radius:19px}
+  .tb{font-size:22px}
+  .its .n{font-size:18.5px}
+  .its .d{font-size:15px}
+  .tot{font-size:24px}
+  .go{min-height:56px;font-size:18px}
+  .empty strong{font-size:19px}
+  .empty span{font-size:15.5px}
+}
 .toast{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,180%);z-index:40;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:500;transition:transform .4s var(--ease);white-space:nowrap}
 .toast.on{transform:translate(-50%,0)}
-.hint{margin:0 16px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.hint{margin:12px 16px 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
@@ -119,6 +151,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   <div class="mark" aria-hidden="true">د</div>
   <div><b>طلبات قهوة الدرب</b><span class="st" id="st"><i></i><span id="stt">يتصل…</span></span></div>
   <div class="sp">
+    <span class="clock" id="clock"></span>
     <button class="ib" type="button" id="snd" aria-label="جرّب صوت التنبيه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>الصوت</button>
   </div>
 </header>
@@ -132,9 +165,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </nav>
 
 <main class="board">
-  <section class="col on" data-col="new"><h2><i style="background:var(--new)"></i>جديدة</h2><div class="list" id="l-new"></div></section>
-  <section class="col" data-col="prep"><h2><i style="background:var(--prep)"></i>قيد التحضير</h2><div class="list" id="l-prep"></div></section>
-  <section class="col" data-col="ready"><h2><i style="background:var(--ok)"></i>جاهزة</h2><div class="list" id="l-ready"></div></section>
+  <section class="col on" data-col="new"><h2>جديدة<b class="z" id="h-new">0</b></h2><div class="list" id="l-new"></div></section>
+  <section class="col" data-col="prep"><h2>قيد التحضير<b class="z" id="h-prep">0</b></h2><div class="list" id="l-prep"></div></section>
+  <section class="col" data-col="ready"><h2>جاهزة<b class="z" id="h-ready">0</b></h2><div class="list" id="l-ready"></div></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -170,13 +203,18 @@ const orders=new Map(),pend=new Map();let ready=false;
 const NEXT={new:['prep','ابدأ التحضير'],prep:['ready','جاهز ✓'],ready:['done','تم التسليم']};
 const ago=ts=>{const m=Math.max(0,Math.round((Date.now()-ts)/60000));return m<1?'الحين':m<60?`قبل ${m} د`:`قبل ${Math.floor(m/60)} س`};
 const card=o=>`<article class="oc ${o.s==='new'?'':o.s}${o.fresh?' fresh':''}" data-id="${esc(o.id)}">
- <div class="oh"><div><div class="on-">طلب #${esc(o.id)}</div><div class="tb">${o.t?`طاولة ${esc(o.t)}`:'بدون طاولة'}</div></div><span class="ago" data-ts="${+o.at||0}">${ago(+o.at||Date.now())}</span></div>
+ <div class="oh">${o.t?`<span class="tn" aria-hidden="true">${esc(o.t)}</span>`:''}<div><div class="tb">${o.t?`طاولة ${esc(o.t)}`:'بدون طاولة'}</div><div class="on-">طلب رقم ${esc(o.id)}</div></div><span class="ago" data-ts="${+o.at||0}">${ago(+o.at||Date.now())}</span></div>
  <ul class="its">${(o.items||[]).map(i=>`<li><span class="q">${esc(i.q)}</span><div><div class="n">${esc(i.n)}</div>${i.d?`<div class="d">${esc(i.d)}</div>`:''}</div><span class="p">${esc(i.u*i.q)} ر.س</span></li>`).join('')}</ul>
- ${o.note?`<div class="note">📝 ${esc(o.note)}</div>`:''}
- <div class="of"><span class="tot">${esc(o.total)} ر.س</span><button class="go" type="button" data-next="${esc(o.id)}">${NEXT[o.s][1]}</button></div></article>`;
+ ${o.note?`<div class="note"><b>ملاحظة:</b> ${esc(o.note)}</div>`:''}
+ <div class="of"><span class="tot">${esc(o.total)} <small>ر.س</small></span><button class="go" type="button" data-next="${esc(o.id)}">${NEXT[o.s][1]}</button></div></article>`;
+const nil=(d,t,x)=>`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg><strong>${t}</strong><span>${x}</span></div>`;
+const EMPTY={new:nil('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>','ما فيه طلبات جديدة','أول ما يطلب الزبون يطلع طلبه هنا مع صوت'),
+ prep:nil('<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M12.5 3v2.5"/>','ما فيه شي يتحضر','اضغط «ابدأ التحضير» على أي طلب جديد'),
+ ready:nil('<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/>','ما فيه طلبات جاهزة','الطلب الجاهز ينتظر هنا لين يستلمه الزبون')};
 const render=()=>{for(const s of ['new','prep','ready']){const l=[...orders.values()].filter(o=>o.s===s).sort((a,b)=>s==='new'?a.at-b.at:b.at-a.at);
- $('#l-'+s).innerHTML=l.length?l.map(card).join(''):`<p class="empty">${s==='new'?'ما فيه طلبات جديدة':'لا شي هنا'}</p>`;$('#c-'+s).textContent=l.length}
+ $('#l-'+s).innerHTML=l.length?l.map(card).join(''):EMPTY[s];$('#c-'+s).textContent=l.length;const h=$('#h-'+s);h.textContent=l.length;h.classList.toggle('z',!l.length)}
  orders.forEach(o=>o.fresh=false)};
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'});tick();setInterval(tick,5000);
 setInterval(()=>document.querySelectorAll('.ago').forEach(e=>e.textContent=ago(+e.dataset.ts)),30000);
 
 /* ---------- live link (test: public MQTT broker, free, no account; a real café moves to Firebase) ---------- */
